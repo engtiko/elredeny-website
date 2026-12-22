@@ -86,54 +86,52 @@ export function InteractiveHero({ onNavigate }: InteractiveHeroProps) {
       ref={sectionRef}
       className="relative overflow-hidden border-b border-white/[0.08] bg-[#090A0C]"
     >
-      {/* Full-Bleed Cinematic Header Banner */}
+      {/* Full-Bleed Cinematic Header Banner with Liquid Glass Overlay */}
       <div className="relative w-full overflow-hidden border-b border-white/[0.08] bg-[#07080A]">
-        <div className="mx-auto max-w-[1440px]">
-          <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#07080A]">
-            <motion.img
-              src={HERO_HEADER_IMAGE}
-              alt="شركة الرديني — ELREDENY CNC Industrial Hardening & CNC Solutions"
-              referrerPolicy="no-referrer"
-              style={{ scale: bannerScale, y: bannerY }}
-              className="h-full w-full object-contain object-center sm:object-cover"
-            />
-            {/* Subtle edge vignettes blending cleanly into dark metallic page frame */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#090A0C] via-[#090A0C]/35 to-transparent"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#090A0C]/65 to-transparent"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#090A0C]/65 to-transparent"
-            />
-          </div>
-        </div>
-      </div>
+        <div className="relative mx-auto flex min-h-[450px] max-w-[1440px] items-end sm:min-h-[520px] lg:min-h-[580px] lg:items-center">
+          <motion.img
+            src={HERO_HEADER_IMAGE}
+            alt="شركة الرديني — ELREDENY CNC Industrial Hardening & CNC Solutions"
+            referrerPolicy="no-referrer"
+            style={{ scale: bannerScale, y: bannerY }}
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          {/* Subtle readability scrim & vignettes */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090A0C]/85 via-[#090A0C]/35 to-[#090A0C]/20"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-[#090A0C]/60 to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-[#090A0C]/60 to-transparent"
+          />
 
-      {/* Hero Action & Quick CNC Showroom Command Bar */}
-      <div className="industrial-grid-bg">
-        <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-            {/* Value Proposition & Primary Actions */}
-            <div className="space-y-5 lg:col-span-6">
-              <div className="flex flex-wrap items-center gap-2 font-mono text-xs tracking-wider text-[#E5C158] uppercase">
+          {/* Liquid Glass Text & CTA Overlay Card */}
+          <div className="relative z-10 w-full px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="liquid-glass-card max-w-2xl space-y-4 rounded-xl p-5 sm:space-y-5 sm:p-7"
+            >
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-wider text-[#E5C158] uppercase sm:text-xs">
                 <span>ELREDENY CNC</span>
-                <span className="text-[#6B7280]">·</span>
-                <span>INDUSTRIAL HARDENING & CNC SOLUTIONS</span>
+                <span className="opacity-50">·</span>
+                <span>INDUSTRIAL HARDENING &amp; CNC SOLUTIONS</span>
               </div>
 
-              <h1 className="font-display text-2xl leading-[1.24] font-extrabold tracking-tight text-[#F2F3F5] sm:text-4xl">
+              <h1 className="font-display text-xl leading-[1.28] font-extrabold tracking-tight text-[#F2F3F5] sm:text-3xl lg:text-[2.15rem]">
                 {t(
                   'شركة الرديني — حلول الـ CNC والتقسية الصناعية ومستلزمات الاسطمبات',
                   'El Redeny Company — CNC Machines, Mold Supplies & Precision Tooling'
                 )}
               </h1>
 
-              <p className="max-w-xl text-sm leading-relaxed text-[#9DA3AE] sm:text-base">
+              <p className="text-xs leading-relaxed text-[#F2F3F5]/90 sm:text-sm lg:text-[15px]">
                 {t(
                   'توريد ماكينات التفريز والخراطة CNC، مستلزمات الاسطمبات، عدد القطع والكربيد، خامات التلميع، سلك ومستهلكات EDM، أدوات القياس الدقيقة، وقسم متكامل لتصنيع قطع الغيار بالـ CNC.',
                   'Supplying CNC milling and turning centers, mold accessories, carbide cutting tools, polishing systems, EDM wire, metrology tools, and custom CNC spare parts manufacturing.'
@@ -144,7 +142,7 @@ export function InteractiveHero({ onNavigate }: InteractiveHeroProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('cnc')}
-                  className="inline-flex items-center gap-2 rounded-sm bg-[#D4AF37] px-5 py-2.5 text-sm font-bold text-[#090A0C] transition-colors hover:bg-[#E5C158] sm:px-6 sm:py-3"
+                  className="liquid-glass-btn-gold inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold transition-all sm:px-5 sm:py-3 sm:text-sm"
                 >
                   <span>{t('تصفح معرض CNC', 'CNC Showroom')}</span>
                   {isEn ? <ArrowRight className="h-4 w-4" /> : <ArrowLeft className="h-4 w-4" />}
@@ -154,7 +152,7 @@ export function InteractiveHero({ onNavigate }: InteractiveHeroProps) {
                   href={buildWhatsAppUrl(t('السلام عليكم شركة الرديني، أرغب في طلب عرض سعر.', 'Hello El Redeny Company, I would like to request a quotation.'))}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-sm bg-[#168049] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#106338] sm:py-3"
+                  className="liquid-glass-btn-wa inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold transition-all sm:px-5 sm:py-3 sm:text-sm"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>{t('اطلب عرض سعر واتساب', 'WhatsApp Quote')}</span>
@@ -164,14 +162,33 @@ export function InteractiveHero({ onNavigate }: InteractiveHeroProps) {
                   href={COMPANY_INFO.catalogPdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-2 py-2 text-sm font-medium text-[#9DA3AE] transition-colors hover:text-[#E5C158]"
+                  className="liquid-glass-btn-ghost inline-flex items-center gap-2 rounded-lg px-3.5 py-2.5 text-xs font-semibold transition-all sm:px-4 sm:py-3 sm:text-sm"
                 >
-                  <Download className="h-4 w-4 text-[#D4AF37]" />
-                  <span>{t('الكتالوج الكامل PDF', 'Catalog PDF')}</span>
+                  <Download className="h-4 w-4 text-[#E5C158]" />
+                  <span>{t('الكتالوج PDF', 'Catalog PDF')}</span>
                 </a>
               </div>
+            </motion.div>
+          </div>
+        </div>
+      </div>
 
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/[0.08] pt-4 text-xs text-[#9DA3AE]">
+      {/* Interactive Quick CNC Showroom Command Bar */}
+      <div className="industrial-grid-bg">
+        <div className="mx-auto max-w-[1440px] px-4 py-7 sm:px-6 lg:px-8 lg:py-9">
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
+            {/* Quick Direct Sales Info Strip */}
+            <div className="space-y-3 lg:col-span-4">
+              <div className="font-mono text-xs tracking-wider text-[#E5C158] uppercase">
+                {t('تواصل مباشر مع المبيعات', 'DIRECT SALES DESK')}
+              </div>
+              <p className="text-sm leading-relaxed text-[#9DA3AE]">
+                {t(
+                  'تصفّح أبرز طرازات الماكينات المتوفرة بالكتالوج أو تواصل هاتفياً وبالبريد الرسمي لتأكيد التوفر والمواصفات.',
+                  'Preview our featured CNC machines or contact sales directly for availability and official quotations.'
+                )}
+              </p>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs text-[#9DA3AE]">
                 <a
                   href={`tel:${COMPANY_INFO.phones[0].international}`}
                   className="inline-flex items-center gap-1.5 font-mono tabular-nums transition-colors hover:text-[#E5C158]"
@@ -200,7 +217,7 @@ export function InteractiveHero({ onNavigate }: InteractiveHeroProps) {
             </div>
 
             {/* Interactive Featured CNC Machine Preview Card */}
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-8">
               <div className="overflow-hidden rounded-sm border border-white/[0.1] bg-[#13161B]">
                 <div className="grid grid-cols-1 sm:grid-cols-12">
                   <div className="flex aspect-[4/3] items-center justify-center border-b border-white/[0.08] bg-[#0B0D11] p-2.5 sm:col-span-5 sm:aspect-auto sm:border-b-0 sm:border-l">
