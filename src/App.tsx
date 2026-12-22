@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Mail, MessageCircle, Phone } from 'lucide-react';
 import { AboutPage } from './components/AboutPage';
 import { BrandMarquee } from './components/BrandMarquee';
+import { ClientsSection } from './components/ClientsSection';
 import { CncShowroomPage } from './components/CncShowroomPage';
 import { DivisionsBento } from './components/DivisionsBento';
 import { IndustrialFooter } from './components/IndustrialFooter';
@@ -71,6 +72,7 @@ export default function App() {
             <InteractiveHero onNavigate={navigate} />
             <BrandMarquee />
             <DivisionsBento onSelectDivision={handleSelectDivisionFromBento} />
+            <ClientsSection />
 
             {/* Manufacturing & About Teaser Section */}
             <section className="border-b border-white/[0.08] bg-[#0D0F13] py-12 sm:py-16">

@@ -18,6 +18,7 @@ import {
   MANUFACTURING_MATERIALS,
 } from '../data/catalog';
 import { PageId } from '../types';
+import { ClientsSection } from './ClientsSection';
 import { ImageLightbox } from './ImageLightbox';
 
 interface AboutPageProps {
@@ -391,6 +392,8 @@ export function AboutPage({ onNavigate: _onNavigate }: AboutPageProps) {
       </section>
 
       {/* Direct WhatsApp Inquiry Form (No Backend / No Cart) */}
+      <ClientsSection />
+
       <section
         id="direct-contact-form"
         className="scroll-mt-20 border-t border-white/[0.08] bg-[#0D0F13] py-12 lg:py-16"
