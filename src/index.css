@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Cairo", system-ui, sans-serif;
-  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-display: "Alexandria", "Barlow", system-ui, sans-serif;
+  --font-sans: "Almarai", "Barlow", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -15,7 +15,7 @@
   }
 
   html[lang="en"] {
-    font-family: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+    font-family: "Barlow", "Almarai", system-ui, sans-serif;
   }
 
   html.light {
