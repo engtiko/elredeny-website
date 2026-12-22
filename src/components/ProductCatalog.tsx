@@ -1,24 +1,19 @@
 import { useMemo, useState } from 'react';
 import {
-  Check,
   Download,
   Maximize2,
-  Minus,
-  Plus,
+  MessageCircle,
   Search,
   Zap,
 } from 'lucide-react';
+import { buildProductWhatsAppUrl, buildWhatsAppUrl, usePreferences } from '../context/PreferencesContext';
 import { COMPANY_INFO, PRODUCTS, QUICK_RFQ_BUNDLES } from '../data/catalog';
-import { DivisionId, ProductItem, RfqCartItem } from '../types';
+import { DivisionId } from '../types';
 import { ImageLightbox } from './ImageLightbox';
 
 interface ProductCatalogProps {
   activeDivision: DivisionId | 'all';
   onDivisionChange: (div: DivisionId | 'all') => void;
-  cart: RfqCartItem[];
-  onAddToCart: (product: ProductItem, quantity?: number) => void;
-  onUpdateQuantity: (productId: string, quantity: number) => void;
-  onAddBundle: (items: { productId: string; quantity: number }[]) => void;
 }
 
 const FILTER_TABS: { id: DivisionId | 'all'; label: string }[] = [
@@ -36,13 +31,9 @@ const FILTER_TABS: { id: DivisionId | 'all'; label: string }[] = [
 export function ProductCatalog({
   activeDivision,
   onDivisionChange,
-  cart,
-  onAddToCart,
-  onUpdateQuantity,
-  onAddBundle,
 }: ProductCatalogProps) {
+  const { lang, isEn, t } = usePreferences();
   const [searchQuery, setSearchQuery] = useState('');
-  const [justAddedId, setJustAddedId] = useState<string | null>(null);
   const [lightboxImage, setLightboxImage] = useState<{
     src: string;
     title: string;
@@ -66,12 +57,16 @@ export function ProductCatalog({
     });
   }, [activeDivision, searchQuery]);
 
-  const handleAdd = (product: ProductItem) => {
-    onAddToCart(product, 1);
-    setJustAddedId(product.id);
-    window.setTimeout(() => {
-      setJustAddedId((curr) => (curr === product.id ? null : curr));
-    }, 1200);
+  const handleBundleWhatsApp = (bundleTitle: string, items: { productId: string; quantity: number }[]) => {
+    const lines = items.map(({ productId, quantity }) => {
+      const found = PRODUCTS.find((p) => p.id === productId);
+      if (!found) return '';
+      return `- ${isEn ? found.englishName : found.name} (${found.sku}) × ${quantity}`;
+    }).filter(Boolean).join('\n');
+    const msg = isEn
+      ? `Hello El Redeny Company, I would like a quote for bundle "${bundleTitle}":\n${lines}`
+      : `السلام عليكم شركة الرديني، أرغب في تسعير باقة "${bundleTitle}":\n${lines}`;
+    window.open(buildWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -137,10 +132,11 @@ export function ProductCatalog({
               </div>
               <button
                 type="button"
-                onClick={() => onAddBundle(bundle.items)}
-                className="shrink-0 rounded-sm border border-[#D4AF37]/60 bg-[#D4AF37]/10 px-4 py-2 text-xs font-bold text-[#E5C158] transition-colors hover:bg-[#D4AF37] hover:text-[#090A0C]"
+                onClick={() => handleBundleWhatsApp(bundle.title, bundle.items)}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[#168049] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#106338]"
               >
-                + أضف الباقة للسلة
+                <MessageCircle className="h-3.5 w-3.5" />
+                <span>{t('اطلب الباقة واتساب', 'Quote bundle')}</span>
               </button>
             </div>
           ))}
@@ -189,11 +185,8 @@ export function ProductCatalog({
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
             {filteredProducts.map((product) => {
-              const cartEntry = cart.find((c) => c.product.id === product.id);
-              const isJustAdded = justAddedId === product.id;
-
               return (
                 <article
                   key={product.id}
@@ -255,69 +248,23 @@ export function ProductCatalog({
                       ))}
                     </dl>
 
-                    <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-                      <div className="text-xs text-[#9DA3AE]">
-                        الوحدة:{' '}
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3 sm:pt-4">
+                      <div className="text-[11px] text-[#9DA3AE] sm:text-xs">
+                        {t('الوحدة:', 'Unit:')}{' '}
                         <span className="font-medium text-[#F2F3F5]">
                           {product.unit}
                         </span>
                       </div>
 
-                      {cartEntry ? (
-                        <div className="flex items-center gap-1.5 rounded-sm border border-[#D4AF37]/50 bg-[#090A0C] p-1">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              onUpdateQuantity(
-                                product.id,
-                                cartEntry.quantity - 1
-                              )
-                            }
-                            aria-label="تقليل الكمية"
-                            className="flex h-7 w-7 items-center justify-center rounded-sm text-[#F2F3F5] hover:bg-white/10"
-                          >
-                            <Minus className="h-3.5 w-3.5" />
-                          </button>
-                          <span className="min-w-[28px] text-center font-mono text-xs font-bold text-[#E5C158] tabular-nums">
-                            {cartEntry.quantity}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              onUpdateQuantity(
-                                product.id,
-                                cartEntry.quantity + 1
-                              )
-                            }
-                            aria-label="زيادة الكمية"
-                            className="flex h-7 w-7 items-center justify-center rounded-sm text-[#F2F3F5] hover:bg-white/10"
-                          >
-                            <Plus className="h-3.5 w-3.5" />
-                          </button>
-                        </div>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => handleAdd(product)}
-                          className={`inline-flex items-center gap-1.5 rounded-sm px-3.5 py-2 text-xs font-bold transition-colors ${
-                            isJustAdded
-                              ? 'bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-500/40'
-                              : 'bg-[#D4AF37] text-[#090A0C] hover:bg-[#E5C158]'
-                          }`}
-                        >
-                          {isJustAdded ? (
-                            <>
-                              <Check className="h-3.5 w-3.5" />
-                              <span>أُضيف للسلة</span>
-                            </>
-                          ) : (
-                            <>
-                              <Plus className="h-3.5 w-3.5" />
-                              <span>أضف لطلب السعر</span>
-                            </>
-                          )}
-                        </button>
-                      )}
+                      <a
+                        href={buildProductWhatsAppUrl(product, lang)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-sm bg-[#168049] px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-[#106338] sm:w-auto"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" />
+                        <span>{t('اطلب السعر', 'Ask price')}</span>
+                      </a>
                     </div>
                   </div>
                 </article>

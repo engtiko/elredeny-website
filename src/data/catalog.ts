@@ -5,16 +5,16 @@ export const COMPANY_INFO = {
   englishName: 'EL REDENY COMPANY',
   shortBrand: 'الرديني CNC',
   website: 'www.elredeny.com',
-  websiteUrl: 'https://www.elredeny.com',
-  email: 'info@elredeny.com',
+  websiteUrl: 'https://elredeny.com',
+  email: 'sales@elredeny.com',
+  whatsapp: '201020076343',
+  facebookUrl: 'https://www.facebook.com/elredeny.cnc.2025',
   phones: [
     { display: '01020076343', international: '+201020076343', label: 'المبيعات والدعم الفني' },
     { display: '01080804767', international: '+201080804767', label: 'الماكينات وعروض الأسعار' },
-  ],
-  secondaryPhones: [
     { display: '01091737499', international: '+201091737499', label: 'قسم عدد القطع والكربيد' },
-    { display: '01147031703', international: '+201147031703', label: 'خدمة المصانع والتوريدات' },
   ],
+  secondaryPhones: [] as { display: string; international: string; label: string }[],
   catalogPdfUrl: '/assets/aistudio/_______________4a2d2148.pdf',
 };
 

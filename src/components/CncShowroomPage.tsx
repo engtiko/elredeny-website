@@ -1,24 +1,19 @@
 import { useMemo, useState } from 'react';
 import {
-  ArrowLeft,
-  Check,
   Download,
   GitCompareArrows,
   Mail,
   Maximize2,
-  Minus,
+  MessageCircle,
   Phone,
-  Plus,
 } from 'lucide-react';
+import { buildProductWhatsAppUrl, usePreferences } from '../context/PreferencesContext';
 import { COMPANY_INFO, PRODUCTS } from '../data/catalog';
-import { PageId, ProductItem, RfqCartItem } from '../types';
+import { PageId } from '../types';
 import { CncTechnicalComparator } from './CncTechnicalComparator';
 import { ImageLightbox } from './ImageLightbox';
 
 interface CncShowroomPageProps {
-  cart: RfqCartItem[];
-  onAddToCart: (product: ProductItem, quantity?: number) => void;
-  onUpdateQuantity: (productId: string, quantity: number) => void;
   onNavigate: (page: PageId) => void;
 }
 
@@ -49,14 +44,9 @@ const COMPARISON_PRESETS: { id: string; label: string; machineIds: string[] }[] 
   },
 ];
 
-export function CncShowroomPage({
-  cart,
-  onAddToCart,
-  onUpdateQuantity,
-  onNavigate,
-}: CncShowroomPageProps) {
+export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
+  const { lang, t } = usePreferences();
   const [filter, setFilter] = useState<CncFilter>('all');
-  const [justAddedId, setJustAddedId] = useState<string | null>(null);
   const [compareIds, setCompareIds] = useState<string[]>([
     'ycm-cv102a',
     'taikan-tv1270s',
@@ -80,14 +70,6 @@ export function CncShowroomPage({
     if (filter === 'all') return base;
     return base.filter((p) => p.cncSubCategory === filter);
   }, [filter]);
-
-  const handleAdd = (product: ProductItem) => {
-    onAddToCart(product, 1);
-    setJustAddedId(product.id);
-    window.setTimeout(() => {
-      setJustAddedId((curr) => (curr === product.id ? null : curr));
-    }, 1400);
-  };
 
   const scrollToComparator = () => {
     if (compareIds.length === 0) {
@@ -227,8 +209,6 @@ export function CncShowroomPage({
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {cncItems.map((machine) => {
-              const inCart = cart.find((c) => c.product.id === machine.id);
-              const isAdded = justAddedId === machine.id;
               const isCncMachine = machine.division === 'cnc';
               const isCompared = compareIds.includes(machine.id);
 
@@ -342,61 +322,15 @@ export function CncShowroomPage({
                           </span>
                         </span>
 
-                        {inCart ? (
-                          <div className="flex items-center gap-1.5 rounded-sm border border-[#D4AF37]/50 bg-[#090A0C] p-1">
-                            <button
-                              type="button"
-                              onClick={() =>
-                                onUpdateQuantity(
-                                  machine.id,
-                                  inCart.quantity - 1
-                                )
-                              }
-                              aria-label="تقليل الكمية"
-                              className="flex h-7 w-7 items-center justify-center rounded-sm text-[#F2F3F5] hover:bg-white/10"
-                            >
-                              <Minus className="h-3.5 w-3.5" />
-                            </button>
-                            <span className="min-w-[28px] text-center font-mono text-xs font-bold text-[#E5C158] tabular-nums">
-                              {inCart.quantity}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                onUpdateQuantity(
-                                  machine.id,
-                                  inCart.quantity + 1
-                                )
-                              }
-                              aria-label="زيادة الكمية"
-                              className="flex h-7 w-7 items-center justify-center rounded-sm text-[#F2F3F5] hover:bg-white/10"
-                            >
-                              <Plus className="h-3.5 w-3.5" />
-                            </button>
-                          </div>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => handleAdd(machine)}
-                            className={`inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2.5 text-xs font-bold transition-colors ${
-                              isAdded
-                                ? 'bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-500/40'
-                                : 'bg-[#D4AF37] text-[#090A0C] hover:bg-[#E5C158]'
-                            }`}
-                          >
-                            {isAdded ? (
-                              <>
-                                <Check className="h-4 w-4" />
-                                <span>تمت الإضافة</span>
-                              </>
-                            ) : (
-                              <>
-                                <Plus className="h-4 w-4" />
-                                <span>أضف لطلب السعر</span>
-                              </>
-                            )}
-                          </button>
-                        )}
+                        <a
+                          href={buildProductWhatsAppUrl(machine, lang)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-2 rounded-sm bg-[#168049] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#106338]"
+                        >
+                          <MessageCircle className="h-4 w-4" />
+                          <span>{t('اطلب السعر واتساب', 'Ask price')}</span>
+                        </a>
                       </div>
                     </div>
                   </div>
@@ -416,8 +350,6 @@ export function CncShowroomPage({
           setCompareIds((prev) => prev.filter((item) => item !== id))
         }
         onClearAll={() => setCompareIds([])}
-        cart={cart}
-        onAddToCart={onAddToCart}
         onNavigate={onNavigate}
       />
 

@@ -1,19 +1,19 @@
 import { useMemo, useState } from 'react';
 import {
-  ArrowLeft,
   Award,
   Check,
   GitCompareArrows,
+  MessageCircle,
   Plus,
   SlidersHorizontal,
   X,
 } from 'lucide-react';
+import { buildWhatsAppUrl, usePreferences } from '../context/PreferencesContext';
 import {
   BuyerGoalId,
   CncPerformanceScores,
   PageId,
   ProductItem,
-  RfqCartItem,
 } from '../types';
 
 interface CncTechnicalComparatorProps {
@@ -22,8 +22,6 @@ interface CncTechnicalComparatorProps {
   onAddMachine: (machineId: string) => void;
   onRemoveMachine: (machineId: string) => void;
   onClearAll: () => void;
-  cart: RfqCartItem[];
-  onAddToCart: (product: ProductItem, quantity?: number) => void;
   onNavigate: (page: PageId) => void;
 }
 
@@ -157,13 +155,11 @@ export function CncTechnicalComparator({
   onAddMachine,
   onRemoveMachine,
   onClearAll,
-  cart,
-  onAddToCart,
-  onNavigate,
+  onNavigate: _onNavigate,
 }: CncTechnicalComparatorProps) {
+  const { isEn, t } = usePreferences();
   const [activeGoal, setActiveGoal] = useState<BuyerGoalId>('precision_molds');
   const [differencesOnly, setDifferencesOnly] = useState(false);
-  const [addedAllBanner, setAddedAllBanner] = useState(false);
 
   const selectedMachines = useMemo(
     () =>
@@ -248,15 +244,11 @@ export function CncTechnicalComparator({
   }, [differencesOnly, selectedMachines]);
 
   const handleRequestComparativeQuote = () => {
-    selectedMachines.forEach((machine) => {
-      const alreadyInCart = cart.some((c) => c.product.id === machine.id);
-      if (!alreadyInCart) {
-        onAddToCart(machine, 1);
-      }
-    });
-    setAddedAllBanner(true);
-    window.setTimeout(() => setAddedAllBanner(false), 1800);
-    onNavigate('rfq');
+    const list = selectedMachines.map((m) => `- ${isEn ? m.englishName : m.name} (${m.sku})`).join('\n');
+    const msg = isEn
+      ? `Hello El Redeny Company, I would like a comparative quote for these CNC machines:\n${list}`
+      : `السلام عليكم شركة الرديني، أرغب في عرض سعر مقارن لماكينات CNC التالية:\n${list}`;
+    window.open(buildWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
   };
 
   if (selectedMachines.length === 0) return null;
@@ -604,14 +596,15 @@ export function CncTechnicalComparator({
           <button
             type="button"
             onClick={handleRequestComparativeQuote}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-sm bg-[#D4AF37] px-5 py-2.5 text-xs font-bold text-[#090A0C] transition-colors hover:bg-[#E5C158]"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-sm bg-[#168049] px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#106338]"
           >
+            <MessageCircle className="h-4 w-4" />
             <span>
-              {addedAllBanner
-                ? 'تمت الإضافة — جارٍ الانتقال لطلب السعر'
-                : `اطلب عرض سعر مقارن للماكينات المحددة (${selectedMachines.length})`}
+              {t(
+                `اطلب عرض سعر مقارن واتساب (${selectedMachines.length})`,
+                `Compare & Quote on WhatsApp (${selectedMachines.length})`
+              )}
             </span>
-            <ArrowLeft className="h-4 w-4" />
           </button>
         </div>
       </div>

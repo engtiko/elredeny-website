@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { ArrowLeft, Download, Mail, Phone } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Download, Mail, MessageCircle, Phone } from 'lucide-react';
+import { buildWhatsAppUrl, usePreferences } from '../context/PreferencesContext';
 import { CATALOG_IMAGES, COMPANY_INFO } from '../data/catalog';
 import { PageId } from '../types';
 
@@ -9,7 +10,6 @@ const HERO_HEADER_IMAGE =
 
 interface InteractiveHeroProps {
   onNavigate: (page: PageId) => void;
-  onAddFeaturedMachine: (productId: string) => void;
 }
 
 interface MachineHighlight {
@@ -65,10 +65,8 @@ const MACHINE_HIGHLIGHTS: MachineHighlight[] = [
   },
 ];
 
-export function InteractiveHero({
-  onNavigate,
-  onAddFeaturedMachine,
-}: InteractiveHeroProps) {
+export function InteractiveHero({ onNavigate }: InteractiveHeroProps) {
+  const { isEn, t } = usePreferences();
   const sectionRef = useRef<HTMLElement>(null);
   const [activeId, setActiveId] = useState<string>('ycm');
 
@@ -128,42 +126,48 @@ export function InteractiveHero({
                 <span>INDUSTRIAL HARDENING & CNC SOLUTIONS</span>
               </div>
 
-              <h1 className="font-display text-3xl leading-[1.2] font-extrabold tracking-tight text-[#F2F3F5] sm:text-4xl">
-                شركة الرديني — حلول الـ CNC والتقسية الصناعية ومستلزمات الاسطمبات
+              <h1 className="font-display text-2xl leading-[1.24] font-extrabold tracking-tight text-[#F2F3F5] sm:text-4xl">
+                {t(
+                  'شركة الرديني — حلول الـ CNC والتقسية الصناعية ومستلزمات الاسطمبات',
+                  'El Redeny Company — CNC Machines, Mold Supplies & Precision Tooling'
+                )}
               </h1>
 
               <p className="max-w-xl text-sm leading-relaxed text-[#9DA3AE] sm:text-base">
-                توريد ماكينات التفريز والخراطة CNC، مستلزمات الاسطمبات، عدد
-                القطع والكربيد، خامات التلميع، سلك ومستهلكات EDM، أدوات القياس
-                الدقيقة، وقسم متكامل لتصنيع قطع الغيار بالـ CNC.
+                {t(
+                  'توريد ماكينات التفريز والخراطة CNC، مستلزمات الاسطمبات، عدد القطع والكربيد، خامات التلميع، سلك ومستهلكات EDM، أدوات القياس الدقيقة، وقسم متكامل لتصنيع قطع الغيار بالـ CNC.',
+                  'Supplying CNC milling and turning centers, mold accessories, carbide cutting tools, polishing systems, EDM wire, metrology tools, and custom CNC spare parts manufacturing.'
+                )}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-2.5 pt-1 sm:gap-3">
                 <button
                   type="button"
                   onClick={() => onNavigate('cnc')}
-                  className="inline-flex items-center gap-2.5 rounded-sm bg-[#D4AF37] px-6 py-3 text-sm font-bold text-[#090A0C] transition-colors hover:bg-[#E5C158]"
+                  className="inline-flex items-center gap-2 rounded-sm bg-[#D4AF37] px-5 py-2.5 text-sm font-bold text-[#090A0C] transition-colors hover:bg-[#E5C158] sm:px-6 sm:py-3"
                 >
-                  <span>تصفح معرض CNC</span>
-                  <ArrowLeft className="h-4 w-4" />
+                  <span>{t('تصفح معرض CNC', 'CNC Showroom')}</span>
+                  {isEn ? <ArrowRight className="h-4 w-4" /> : <ArrowLeft className="h-4 w-4" />}
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => onNavigate('rfq')}
-                  className="inline-flex items-center gap-2 rounded-sm border border-white/[0.15] bg-[#13161B] px-5 py-3 text-sm font-semibold text-[#F2F3F5] transition-colors hover:border-[#D4AF37]/60 hover:text-[#E5C158]"
+                <a
+                  href={buildWhatsAppUrl(t('السلام عليكم شركة الرديني، أرغب في طلب عرض سعر.', 'Hello El Redeny Company, I would like to request a quotation.'))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-sm bg-[#168049] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#106338] sm:py-3"
                 >
-                  <span>اطلب عرض سعر</span>
-                </button>
+                  <MessageCircle className="h-4 w-4" />
+                  <span>{t('اطلب عرض سعر واتساب', 'WhatsApp Quote')}</span>
+                </a>
 
                 <a
                   href={COMPANY_INFO.catalogPdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-2 py-2.5 text-sm font-medium text-[#9DA3AE] transition-colors hover:text-[#E5C158]"
+                  className="inline-flex items-center gap-2 px-2 py-2 text-sm font-medium text-[#9DA3AE] transition-colors hover:text-[#E5C158]"
                 >
                   <Download className="h-4 w-4 text-[#D4AF37]" />
-                  <span>الكتالوج الكامل PDF</span>
+                  <span>{t('الكتالوج الكامل PDF', 'Catalog PDF')}</span>
                 </a>
               </div>
 
@@ -246,21 +250,26 @@ export function InteractiveHero({
                     </div>
 
                     <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/[0.08] pt-3.5">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onAddFeaturedMachine(activeMachine.productId)
-                        }
-                        className="text-xs font-semibold text-[#E5C158] hover:underline"
+                      <a
+                        href={buildWhatsAppUrl(
+                          t(
+                            `السلام عليكم شركة الرديني، أرغب في معرفة سعر وتوفر الماكينة: ${activeMachine.code}`,
+                            `Hello El Redeny Company, I would like a quote for machine: ${activeMachine.code}`
+                          )
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E5C158] hover:underline"
                       >
-                        + أضف الماكينة لطلب السعر
-                      </button>
+                        <MessageCircle className="h-3.5 w-3.5" />
+                        <span>{t('اسأل عن سعر الماكينة واتساب', 'Ask price on WhatsApp')}</span>
+                      </a>
                       <button
                         type="button"
                         onClick={() => onNavigate('cnc')}
                         className="text-xs text-[#9DA3AE] transition-colors hover:text-[#F2F3F5]"
                       >
-                        عرض كل الماكينات ←
+                        {t('عرض كل الماكينات ←', 'All machines →')}
                       </button>
                     </div>
                   </div>

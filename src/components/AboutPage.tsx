@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { FormEvent, useState } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -6,8 +6,10 @@ import {
   Globe,
   Mail,
   Maximize2,
+  MessageCircle,
   Phone,
 } from 'lucide-react';
+import { buildWhatsAppUrl, usePreferences } from '../context/PreferencesContext';
 import {
   CATALOG_IMAGES,
   COMPANY_INFO,
@@ -22,11 +24,31 @@ interface AboutPageProps {
   onNavigate: (page: PageId) => void;
 }
 
-export function AboutPage({ onNavigate }: AboutPageProps) {
+export function AboutPage({ onNavigate: _onNavigate }: AboutPageProps) {
+  const { isEn, t } = usePreferences();
   const [lightboxImage, setLightboxImage] = useState<{
     src: string;
     title: string;
   } | null>(null);
+  const [name, setName] = useState('');
+  const [company, setCompany] = useState('');
+  const [phone, setPhone] = useState('');
+  const [details, setDetails] = useState('');
+
+  const scrollToForm = () => {
+    document
+      .getElementById('direct-contact-form')
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleInquirySubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !phone.trim() || !details.trim()) return;
+    const msg = isEn
+      ? `Hello El Redeny Company,\nName: ${name.trim()}\n${company.trim() ? `Company: ${company.trim()}\n` : ''}Phone: ${phone.trim()}\nRequest: ${details.trim()}`
+      : `السلام عليكم شركة الرديني،\nالاسم: ${name.trim()}\n${company.trim() ? `الشركة / المصنع: ${company.trim()}\n` : ''}الهاتف: ${phone.trim()}\nالتفاصيل: ${details.trim()}`;
+    window.open(buildWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
+  };
 
   return (
     <div className="bg-[#090A0C]">
@@ -54,10 +76,10 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <button
                   type="button"
-                  onClick={() => onNavigate('rfq')}
+                  onClick={scrollToForm}
                   className="inline-flex items-center gap-2 rounded-sm bg-[#D4AF37] px-6 py-3 text-sm font-bold text-[#090A0C] transition-colors hover:bg-[#E5C158]"
                 >
-                  <span>تواصل واطلب عرض سعر</span>
+                  <span>{t('تواصل واطلب عرض سعر', 'Contact & Request Quote')}</span>
                   <ArrowLeft className="h-4 w-4" />
                 </button>
                 <a
@@ -210,10 +232,10 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   </span>
                   <button
                     type="button"
-                    onClick={() => onNavigate('rfq')}
+                    onClick={scrollToForm}
                     className="shrink-0 rounded-sm bg-[#D4AF37] px-4 py-2 text-xs font-bold text-[#090A0C] transition-colors hover:bg-[#E5C158]"
                   >
-                    أرسل طلب التصنيع
+                    {t('أرسل طلب التصنيع', 'Send Machining Inquiry')}
                   </button>
                 </div>
               </div>
@@ -364,6 +386,74 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Direct WhatsApp Inquiry Form (No Backend / No Cart) */}
+      <section
+        id="direct-contact-form"
+        className="scroll-mt-20 border-t border-white/[0.08] bg-[#0D0F13] py-12 lg:py-16"
+      >
+        <div className="mx-auto max-w-[920px] px-4 sm:px-6 lg:px-8">
+          <div className="rounded-sm border border-white/[0.1] bg-[#13161B] p-6 sm:p-8">
+            <div className="mb-6 space-y-1.5">
+              <div className="font-mono text-xs tracking-widest text-[#E5C158] uppercase">
+                DIRECT WHATSAPP INQUIRY
+              </div>
+              <h2 className="font-display text-2xl font-extrabold text-[#F2F3F5]">
+                {t('أرسل طلب عرض سعر مباشر عبر واتساب', 'Send a Direct Quotation Request on WhatsApp')}
+              </h2>
+              <p className="text-sm text-[#9DA3AE]">
+                {t(
+                  'املأ البيانات التالية وسيُفتح واتساب برسالتك جاهزة للإرسال مباشرة إلى فريق المبيعات — بدون تسجيل أو سلة تسعير.',
+                  'Fill in the details below and WhatsApp will open pre-filled to send directly to our sales team.'
+                )}
+              </p>
+            </div>
+            <form onSubmit={handleInquirySubmit} className="space-y-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder={t('الاسم *', 'Your name *')}
+                  className="w-full rounded-sm border border-white/[0.12] bg-[#0D0F13] px-4 py-2.5 text-sm text-[#F2F3F5] placeholder-[#6B7280] focus:border-[#D4AF37] focus:outline-none"
+                />
+                <input
+                  type="text"
+                  value={company}
+                  onChange={(e) => setCompany(e.target.value)}
+                  placeholder={t('اسم المصنع / الشركة (اختياري)', 'Company / Factory (optional)')}
+                  className="w-full rounded-sm border border-white/[0.12] bg-[#0D0F13] px-4 py-2.5 text-sm text-[#F2F3F5] placeholder-[#6B7280] focus:border-[#D4AF37] focus:outline-none"
+                />
+              </div>
+              <input
+                type="tel"
+                required
+                dir="ltr"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder={t('رقم الهاتف * (010XXXXXXXX)', 'Phone number * (010XXXXXXXX)')}
+                className="w-full rounded-sm border border-white/[0.12] bg-[#0D0F13] px-4 py-2.5 text-sm text-[#F2F3F5] placeholder-[#6B7280] focus:border-[#D4AF37] focus:outline-none"
+              />
+              <textarea
+                rows={4}
+                required
+                value={details}
+                onChange={(e) => setDetails(e.target.value)}
+                placeholder={t('اكتب الأصناف المطلوبة أو الكود أو تفاصيل قطعة التصنيع...', 'List required items, SKUs, or custom machining specs...')}
+                className="w-full rounded-sm border border-white/[0.12] bg-[#0D0F13] px-4 py-2.5 text-sm text-[#F2F3F5] placeholder-[#6B7280] focus:border-[#D4AF37] focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-[#168049] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#106338] sm:w-auto"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>{t('إرسال الطلب عبر واتساب', 'Send via WhatsApp')}</span>
+              </button>
+            </form>
           </div>
         </div>
       </section>

@@ -1,4 +1,4 @@
-export type PageId = 'home' | 'cnc' | 'sectors' | 'about' | 'rfq';
+export type PageId = 'home' | 'cnc' | 'sectors' | 'about';
 
 export type DivisionId =
   | 'cnc'
@@ -41,10 +41,10 @@ export type BuyerGoalId =
   | 'balanced_value';
 
 export interface CncPerformanceScores {
-  rigidity: number; // 1–100 الصلابة الهيكلية
-  workEnvelope: number; // 1–100 سعة التشغيل والمشوار
-  productivity: number; // 1–100 سرعة الإنتاجية
-  precision: number; // 1–100 الدقة والثبات الحراري
+  rigidity: number;
+  workEnvelope: number;
+  productivity: number;
+  precision: number;
 }
 
 export interface CncTechProfile {
@@ -79,31 +79,6 @@ export interface ProductItem {
   featured?: boolean;
   cncSubCategory?: 'milling' | 'lathe' | 'workholding';
   cncTechProfile?: CncTechProfile;
-}
-
-export interface RfqCartItem {
-  product: ProductItem;
-  quantity: number;
-}
-
-export interface QuotationSubmission {
-  id: string;
-  reference: string;
-  companyName: string;
-  engineerName: string;
-  phone: string;
-  email: string;
-  inquiryType: string;
-  notes: string;
-  items: {
-    productId: string;
-    sku: string;
-    name: string;
-    brand: string;
-    unit: string;
-    quantity: number;
-  }[];
-  createdAt: string;
 }
 
 export interface DivisionMeta {
