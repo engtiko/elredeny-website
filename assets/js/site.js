@@ -1,4 +1,4 @@
-/* El Redeny Company — Public Website Interactions (AR/EN, Catalog Filter, RFQ) */
+/* El Redeny Company — Public Website Interactions (AR/EN, Catalog Filter, Lightbox, RFQ) */
 (function () {
   'use strict';
 
@@ -6,6 +6,7 @@
   const COMP = window.ELREDENY_COMPANY || {};
   const CATS = window.ELREDENY_CATEGORIES || [];
   const PRODS = window.ELREDENY_PRODUCTS || [];
+  const FEATURED_SKUS = ['ER-MC-047', 'ER-PF-011', 'ER-TC-031', 'ER-ED-022'];
 
   function getLang() {
     try {
@@ -38,6 +39,7 @@
     }
 
     renderHomeCategories(lang);
+    renderFeaturedProducts(lang);
     renderProductsPage(lang);
   }
 
@@ -54,25 +56,128 @@
     return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text);
   }
 
+  function buildProductCardHtml(p, isEn) {
+    const name = isEn ? p.en : p.ar;
+    const spec = isEn ? p.spec_en : p.spec_ar;
+    const unit = isEn ? p.unit_en : p.unit_ar;
+    const askMsg = isEn
+      ? 'Hello El Redeny Company, I would like a price quote for: ' + p.en + ' (' + p.sku + ')'
+      : 'السلام عليكم شركة الرديني، أرغب في معرفة سعر الصنف: ' + p.ar + ' (' + p.sku + ')';
+    const btnTxt = isEn ? 'Ask price' : 'اطلب السعر';
+    return '<article class="product-card">' +
+      '<div class="product-photo" data-sku="' + escapeHtml(p.sku) + '" role="button" tabindex="0" aria-label="' + escapeHtml(name) + '">' +
+        '<img src="assets/images/products/' + escapeHtml(p.img) + '" alt="' + escapeHtml(name) + '" loading="lazy">' +
+      '</div>' +
+      '<div class="product-body">' +
+        '<div class="product-meta"><span>' + escapeHtml(p.brand) + '</span><span class="mono">' + escapeHtml(p.sku) + '</span></div>' +
+        '<h3 class="product-title">' + escapeHtml(name) + '</h3>' +
+        '<p class="product-specs">' + escapeHtml(spec) + '</p>' +
+        '<div class="product-foot">' +
+          '<span class="product-unit">' + escapeHtml(unit) + '</span>' +
+          '<a class="btn btn-sm btn-wa" href="' + escapeHtml(waUrl(askMsg)) + '" target="_blank" rel="noopener">' + escapeHtml(btnTxt) + '</a>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function bindLightboxTriggers(container) {
+    if (!container) return;
+    container.querySelectorAll('.product-photo[data-sku]').forEach((el) => {
+      const open = () => openProductModal(el.getAttribute('data-sku'));
+      el.addEventListener('click', open);
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open();
+        }
+      });
+    });
+  }
+
+  function ensureModal() {
+    let backdrop = document.getElementById('productModal');
+    if (backdrop) return backdrop;
+    backdrop = document.createElement('div');
+    backdrop.id = 'productModal';
+    backdrop.className = 'modal-backdrop';
+    backdrop.innerHTML =
+      '<div class="modal-box" role="dialog" aria-modal="true">' +
+        '<div class="modal-img-wrap"><img id="pmImg" src="" alt=""></div>' +
+        '<div class="modal-content">' +
+          '<button type="button" class="modal-close" id="pmClose" aria-label="Close">×</button>' +
+          '<div class="product-meta"><span id="pmBrand"></span><span class="mono" id="pmSku"></span></div>' +
+          '<h3 id="pmTitle"></h3>' +
+          '<p id="pmSpec"></p>' +
+          '<p id="pmUnit" style="font-size:13px;color:var(--muted);"></p>' +
+          '<div style="margin-top:auto;padding-top:12px;">' +
+            '<a id="pmWa" class="btn btn-wa" style="width:100%;" target="_blank" rel="noopener"></a>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(backdrop);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) backdrop.classList.remove('open');
+    });
+    backdrop.querySelector('#pmClose').addEventListener('click', () => backdrop.classList.remove('open'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') backdrop.classList.remove('open');
+    });
+    return backdrop;
+  }
+
+  function openProductModal(sku) {
+    const p = PRODS.find((item) => item.sku === sku);
+    if (!p) return;
+    const isEn = getLang() === 'en';
+    const modal = ensureModal();
+    const name = isEn ? p.en : p.ar;
+    modal.querySelector('#pmImg').src = 'assets/images/products/' + p.img;
+    modal.querySelector('#pmImg').alt = name;
+    modal.querySelector('#pmBrand').textContent = p.brand;
+    modal.querySelector('#pmSku').textContent = p.sku;
+    modal.querySelector('#pmTitle').textContent = name;
+    modal.querySelector('#pmSpec').textContent = isEn ? p.spec_en : p.spec_ar;
+    modal.querySelector('#pmUnit').textContent = (isEn ? 'Unit: ' : 'الوحدة: ') + (isEn ? p.unit_en : p.unit_ar);
+    const askMsg = isEn
+      ? 'Hello El Redeny Company, I would like a price quote for: ' + p.en + ' (' + p.sku + ')'
+      : 'السلام عليكم شركة الرديني، أرغب في معرفة سعر الصنف: ' + p.ar + ' (' + p.sku + ')';
+    const waLink = modal.querySelector('#pmWa');
+    waLink.href = waUrl(askMsg);
+    waLink.textContent = isEn ? 'Request price on WhatsApp' : 'اطلب السعر عبر واتساب';
+    modal.classList.add('open');
+  }
+
   function renderHomeCategories(lang) {
     const grid = document.getElementById('homeCatGrid');
     if (!grid) return;
     const isEn = lang === 'en';
-    grid.innerHTML = CATS.map((c) => {
+    grid.innerHTML = CATS.map((c, idx) => {
       const count = PRODS.filter((p) => p.cat === c.id).length;
       const title = isEn ? c.en : c.ar;
       const desc = isEn ? c.desc_en : c.desc_ar;
-      const cta = isEn ? 'View items' : 'تصفّح الأصناف';
+      const cta = isEn ? 'Browse category' : 'تصفّح القسم';
+      const arrow = isEn ? '→' : '←';
       const countTxt = isEn ? count + ' items' : count + ' أصناف';
-      return '<a class="cat-card" href="products.html?cat=' + encodeURIComponent(c.slug) + '">' +
+      const featuredCls = idx === 6 ? ' is-featured' : '';
+      return '<a class="cat-card' + featuredCls + '" href="products.html?cat=' + encodeURIComponent(c.slug) + '">' +
         '<div class="cat-thumb"><img src="' + escapeHtml(c.thumb) + '" alt="' + escapeHtml(title) + '" loading="lazy"></div>' +
         '<div class="cat-card-body">' +
+          '<span class="cat-count">' + escapeHtml(countTxt) + '</span>' +
           '<h3>' + escapeHtml(title) + '</h3>' +
           '<p>' + escapeHtml(desc) + '</p>' +
-          '<div class="cat-card-foot"><span>' + escapeHtml(cta) + '</span><span>' + escapeHtml(countTxt) + '</span></div>' +
+          '<div class="cat-card-foot"><span>' + escapeHtml(cta) + '</span><span>' + arrow + '</span></div>' +
         '</div>' +
       '</a>';
     }).join('');
+  }
+
+  function renderFeaturedProducts(lang) {
+    const grid = document.getElementById('featuredProductsGrid');
+    if (!grid) return;
+    const isEn = lang === 'en';
+    const items = FEATURED_SKUS.map((sku) => PRODS.find((p) => p.sku === sku)).filter(Boolean);
+    grid.innerHTML = items.map((p) => buildProductCardHtml(p, isEn)).join('');
+    bindLightboxTriggers(grid);
   }
 
   let activeCatSlug = 'all';
@@ -133,27 +238,8 @@
       return;
     }
 
-    gridEl.innerHTML = filtered.map((p) => {
-      const name = isEn ? p.en : p.ar;
-      const spec = isEn ? p.spec_en : p.spec_ar;
-      const unit = isEn ? p.unit_en : p.unit_ar;
-      const askMsg = isEn
-        ? 'Hello El Redeny Company, I would like a price quote for: ' + p.en + ' (' + p.sku + ')'
-        : 'السلام عليكم شركة الرديني، أرغب في معرفة سعر الصنف: ' + p.ar + ' (' + p.sku + ')';
-      const btnTxt = isEn ? 'Ask price' : 'اطلب السعر';
-      return '<article class="product-card">' +
-        '<div class="product-photo"><img src="assets/images/products/' + escapeHtml(p.img) + '" alt="' + escapeHtml(name) + '" loading="lazy"></div>' +
-        '<div class="product-body">' +
-          '<div class="product-meta"><span>' + escapeHtml(p.brand) + '</span><span class="mono">' + escapeHtml(p.sku) + '</span></div>' +
-          '<h3 class="product-title">' + escapeHtml(name) + '</h3>' +
-          '<p class="product-specs">' + escapeHtml(spec) + '</p>' +
-          '<div class="product-foot">' +
-            '<span class="product-unit">' + escapeHtml(unit) + '</span>' +
-            '<a class="btn btn-sm btn-wa" href="' + escapeHtml(waUrl(askMsg)) + '" target="_blank" rel="noopener">' + escapeHtml(btnTxt) + '</a>' +
-          '</div>' +
-        '</div>' +
-      '</article>';
-    }).join('');
+    gridEl.innerHTML = filtered.map((p) => buildProductCardHtml(p, isEn)).join('');
+    bindLightboxTriggers(gridEl);
   }
 
   function initSearch() {
