@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-ar="المنتجات والكتالوج — شركة الرديني CNC" data-en="Products &amp; Catalog — El Redeny Company">المنتجات والكتالوج — شركة الرديني CNC</title>
+  <meta name="description" content="كتالوج شركة الرديني CNC: 50 صنفاً من إكسسوارات القوالب، أدوات التلميع، أسلاك الواير كت، عدد القطع والكربيد، وتجهيزات وماكينات CNC.">
+  <link rel="icon" type="image/png" href="assets/images/logo-gold.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/images/logo-gold.png" alt="El Redeny CNC">
+        <div class="brand-text">
+          <span class="brand-name" data-ar="شركة الرديني CNC" data-en="El Redeny Company">شركة الرديني CNC</span>
+          <span class="brand-sub" data-ar="توريدات صناعية وقطع غيار" data-en="Industrial Supplies &amp; CNC">توريدات صناعية وقطع غيار</span>
+        </div>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+        <a class="nav-link active" href="products.html" data-ar="المنتجات" data-en="Products">المنتجات</a>
+        <a class="nav-link" href="contact.html" data-ar="من نحن والتواصل" data-en="About &amp; Contact">من نحن والتواصل</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language">EN</button>
+        <a class="btn btn-sm btn-wa" href="https://wa.me/201020076343" target="_blank" rel="noopener" data-ar="واتساب" data-en="WhatsApp">واتساب</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1 data-ar="كتالوج المنتجات" data-en="Product catalog">كتالوج المنتجات</h1>
+        <p data-ar="الأسعار تُحدَّد حسب الكمية وتوفر المخزون وقت الطلب. اضغط «اطلب السعر» أسفل أي صنف لإرسال رسالة جاهزة باسم الصنف وكوده على واتساب." data-en="Pricing depends on quantity and live stock availability. Select Ask price under any item to send a pre-filled WhatsApp inquiry with its SKU.">الأسعار تُحدَّد حسب الكمية وتوفر المخزون وقت الطلب. اضغط «اطلب السعر» أسفل أي صنف لإرسال رسالة جاهزة باسم الصنف وكوده على واتساب.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div class="search-row">
+            <input type="search" id="catalogSearch" class="search-input"
+              placeholder="ابحث بالاسم، الكود، أو الماركة..."
+              data-ar-placeholder="ابحث بالاسم، الكود، أو الماركة..."
+              data-en-placeholder="Search by name, SKU, or brand..."
+              aria-label="Search products">
+            <span class="result-count" id="resultCount"></span>
+          </div>
+          <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Categories"></div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-band-inner">
+        <div>
+          <h2 data-ar="لم تجد المقاس أو الصنف الذي تبحث عنه؟" data-en="Looking for a specific size or unlisted item?">لم تجد المقاس أو الصنف الذي تبحث عنه؟</h2>
+          <p data-ar="يتوفر لدينا أصناف ومقاسات أخرى في المخزن — أرسل لنا اسم الصنف أو صورته." data-en="We carry additional sizes in our warehouse. Send us the item name or a photo.">يتوفر لدينا أصناف ومقاسات أخرى في المخزن — أرسل لنا اسم الصنف أو صورته.</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-wa" href="https://wa.me/201020076343" target="_blank" rel="noopener" data-ar="اسأل عن صنف" data-en="Ask about an item">اسأل عن صنف</a>
+          <a class="btn btn-outline-light" href="contact.html" data-ar="بيانات التواصل" data-en="Contact details">بيانات التواصل</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <img src="assets/images/logo-gold.png" alt="El Redeny CNC" style="width:34px;height:34px;object-fit:contain;">
+            <strong style="color:#ffffff;font-size:16px;" data-ar="شركة الرديني CNC" data-en="El Redeny Company">شركة الرديني CNC</strong>
+          </div>
+          <p style="margin:0;max-width:38ch;line-height:1.7;" data-ar="توريدات صناعية، إكسسوارات قوالب وإسطمبات، عدد القطع والكربيد، وتصنيع قطع غيار CNC في جمهورية مصر العربية." data-en="Industrial supplies, mold accessories, carbide cutting tools, and custom CNC machining across Egypt.">توريدات صناعية، إكسسوارات قوالب وإسطمبات، عدد القطع والكربيد، وتصنيع قطع غيار CNC في جمهورية مصر العربية.</p>
+        </div>
+        <div>
+          <h3 class="footer-title" data-ar="روابط سريعة" data-en="Quick links">روابط سريعة</h3>
+          <ul class="footer-links">
+            <li><a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+            <li><a href="products.html" data-ar="كتالوج المنتجات" data-en="Product catalog">كتالوج المنتجات</a></li>
+            <li><a href="contact.html" data-ar="من نحن والتواصل" data-en="About &amp; Contact">من نحن والتواصل</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title" data-ar="المبيعات والتواصل" data-en="Sales contact">المبيعات والتواصل</h3>
+          <ul class="footer-links">
+            <li><a class="mono" href="tel:01020076343">01020076343</a></li>
+            <li><a class="mono" href="tel:01080804767">01080804767</a></li>
+            <li><a class="mono" href="tel:01091737499">01091737499</a></li>
+            <li><a class="mono" href="mailto:sales@elredeny.com">sales@elredeny.com</a></li>
+            <li><a href="https://www.facebook.com/elredeny.cnc.2025" target="_blank" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-ar="© 2026 شركة الرديني CNC. جميع الحقوق محفوظة." data-en="© 2026 El Redeny Company. All rights reserved.">© 2026 شركة الرديني CNC. جميع الحقوق محفوظة.</span>
+        <span data-ar="جمهورية مصر العربية" data-en="Egypt">جمهورية مصر العربية</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/201020076343" target="_blank" rel="noopener" data-ar="واتساب المبيعات" data-en="WhatsApp sales">واتساب المبيعات</a>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
