@@ -1,0 +1,275 @@
+import { useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
+import { ArrowLeft, Download, Mail, Phone } from 'lucide-react';
+import { CATALOG_IMAGES, COMPANY_INFO } from '../data/catalog';
+import { PageId } from '../types';
+
+const HERO_HEADER_IMAGE =
+  '/assets/aistudio/Gemini_Generated_Image_4s8q614s8q614s8q_5570eab8.jpg';
+
+interface InteractiveHeroProps {
+  onNavigate: (page: PageId) => void;
+  onAddFeaturedMachine: (productId: string) => void;
+}
+
+interface MachineHighlight {
+  id: string;
+  productId: string;
+  code: string;
+  title: string;
+  metric: string;
+  image: string;
+  detail: string;
+}
+
+const MACHINE_HIGHLIGHTS: MachineHighlight[] = [
+  {
+    id: 'ycm',
+    productId: 'ycm-cv102a',
+    code: 'YCM CV102A',
+    title: 'مركز تفريز رأسي CNC تايواني',
+    metric: 'CNC MILLING MACHINE',
+    image: CATALOG_IMAGES.ycmCv102a,
+    detail:
+      'هيكل زهر MEEHANITE عالي الصلابة لتشغيل قوالب الاسطمبات وقطع الغيار بثبات هندسي متواصل.',
+  },
+  {
+    id: 'taikan',
+    productId: 'taikan-tv1270s',
+    code: 'TAIKAN T-V1270S',
+    title: 'فريزة CNC ثقيلة للمشاوير الواسعة',
+    metric: 'T-V1270S · T-V1685S',
+    image: CATALOG_IMAGES.taikanTv1270s,
+    detail:
+      'متوفرة بطرازي T-V1270S و T-V1685S لتغطية متطلبات الورش الثقيلة وإنتاج الاسطمبات المتوسطة والكبيرة.',
+  },
+  {
+    id: 'qiaohong',
+    productId: 'qiao-hong-cnc',
+    code: 'QIAO HONG',
+    title: 'ماكينة تفريز CNC للأحمال الثقيلة',
+    metric: 'CNC MILLING CENTER',
+    image: CATALOG_IMAGES.qiaoHong,
+    detail:
+      'صلابة هيكلية عالية ودلائل منزلقة مصممة للقطع القوي على الصلب والزهر بأقل اهتزاز ممكن.',
+  },
+  {
+    id: 'ecoca',
+    productId: 'ecoca-sl8',
+    code: 'ECOCA SL-8',
+    title: 'مخرطة CNC تايوانية للإنتاج الدقيق',
+    metric: 'CNC LATHE MACHINE',
+    image: CATALOG_IMAGES.ecocaSl8,
+    detail:
+      'أداء موثوق في خراطة الأعمدة والجلب وقطع الغيار الصناعية بمعدلات تكرارية دقيقة.',
+  },
+];
+
+export function InteractiveHero({
+  onNavigate,
+  onAddFeaturedMachine,
+}: InteractiveHeroProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [activeId, setActiveId] = useState<string>('ycm');
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const bannerScale = useTransform(scrollYProgress, [0, 1], [1.0, 1.06]);
+  const bannerY = useTransform(scrollYProgress, [0, 1], [0, 32]);
+
+  const activeMachine =
+    MACHINE_HIGHLIGHTS.find((m) => m.id === activeId) ?? MACHINE_HIGHLIGHTS[0];
+
+  return (
+    <section
+      ref={sectionRef}
+      className="relative overflow-hidden border-b border-white/[0.08] bg-[#090A0C]"
+    >
+      {/* Full-Bleed Cinematic Header Banner */}
+      <div className="relative w-full overflow-hidden border-b border-white/[0.08] bg-[#07080A]">
+        <div className="mx-auto max-w-[1440px]">
+          <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#07080A]">
+            <motion.img
+              src={HERO_HEADER_IMAGE}
+              alt="شركة الرديني — ELREDENY CNC Industrial Hardening & CNC Solutions"
+              referrerPolicy="no-referrer"
+              style={{ scale: bannerScale, y: bannerY }}
+              className="h-full w-full object-contain object-center sm:object-cover"
+            />
+            {/* Subtle edge vignettes blending cleanly into dark metallic page frame */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#090A0C] via-[#090A0C]/35 to-transparent"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#090A0C]/65 to-transparent"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#090A0C]/65 to-transparent"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Hero Action & Quick CNC Showroom Command Bar */}
+      <div className="industrial-grid-bg">
+        <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            {/* Value Proposition & Primary Actions */}
+            <div className="space-y-5 lg:col-span-6">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-xs tracking-wider text-[#E5C158] uppercase">
+                <span>ELREDENY CNC</span>
+                <span className="text-[#6B7280]">·</span>
+                <span>INDUSTRIAL HARDENING & CNC SOLUTIONS</span>
+              </div>
+
+              <h1 className="font-display text-3xl leading-[1.2] font-extrabold tracking-tight text-[#F2F3F5] sm:text-4xl">
+                شركة الرديني — حلول الـ CNC والتقسية الصناعية ومستلزمات الاسطمبات
+              </h1>
+
+              <p className="max-w-xl text-sm leading-relaxed text-[#9DA3AE] sm:text-base">
+                توريد ماكينات التفريز والخراطة CNC، مستلزمات الاسطمبات، عدد
+                القطع والكربيد، خامات التلميع، سلك ومستهلكات EDM، أدوات القياس
+                الدقيقة، وقسم متكامل لتصنيع قطع الغيار بالـ CNC.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('cnc')}
+                  className="inline-flex items-center gap-2.5 rounded-sm bg-[#D4AF37] px-6 py-3 text-sm font-bold text-[#090A0C] transition-colors hover:bg-[#E5C158]"
+                >
+                  <span>تصفح معرض CNC</span>
+                  <ArrowLeft className="h-4 w-4" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onNavigate('rfq')}
+                  className="inline-flex items-center gap-2 rounded-sm border border-white/[0.15] bg-[#13161B] px-5 py-3 text-sm font-semibold text-[#F2F3F5] transition-colors hover:border-[#D4AF37]/60 hover:text-[#E5C158]"
+                >
+                  <span>اطلب عرض سعر</span>
+                </button>
+
+                <a
+                  href={COMPANY_INFO.catalogPdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-2 py-2.5 text-sm font-medium text-[#9DA3AE] transition-colors hover:text-[#E5C158]"
+                >
+                  <Download className="h-4 w-4 text-[#D4AF37]" />
+                  <span>الكتالوج الكامل PDF</span>
+                </a>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/[0.08] pt-4 text-xs text-[#9DA3AE]">
+                <a
+                  href={`tel:${COMPANY_INFO.phones[0].international}`}
+                  className="inline-flex items-center gap-1.5 font-mono tabular-nums transition-colors hover:text-[#E5C158]"
+                  dir="ltr"
+                >
+                  <Phone className="h-3.5 w-3.5 text-[#D4AF37]" />
+                  <span>{COMPANY_INFO.phones[0].display}</span>
+                </a>
+                <a
+                  href={`tel:${COMPANY_INFO.phones[1].international}`}
+                  className="inline-flex items-center gap-1.5 font-mono tabular-nums transition-colors hover:text-[#E5C158]"
+                  dir="ltr"
+                >
+                  <Phone className="h-3.5 w-3.5 text-[#D4AF37]" />
+                  <span>{COMPANY_INFO.phones[1].display}</span>
+                </a>
+                <a
+                  href={`mailto:${COMPANY_INFO.email}`}
+                  className="inline-flex items-center gap-1.5 font-mono transition-colors hover:text-[#E5C158]"
+                  dir="ltr"
+                >
+                  <Mail className="h-3.5 w-3.5 text-[#D4AF37]" />
+                  <span>{COMPANY_INFO.email}</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Interactive Featured CNC Machine Preview Card */}
+            <div className="lg:col-span-6">
+              <div className="overflow-hidden rounded-sm border border-white/[0.1] bg-[#13161B]">
+                <div className="grid grid-cols-1 sm:grid-cols-12">
+                  <div className="flex aspect-[4/3] items-center justify-center border-b border-white/[0.08] bg-[#0B0D11] p-2.5 sm:col-span-5 sm:aspect-auto sm:border-b-0 sm:border-l">
+                    <motion.img
+                      key={activeMachine.image}
+                      src={activeMachine.image}
+                      alt={activeMachine.title}
+                      referrerPolicy="no-referrer"
+                      initial={{ opacity: 0.4, scale: 0.98 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.3 }}
+                      className="h-full max-h-[210px] w-full object-contain"
+                    />
+                  </div>
+
+                  <div className="flex flex-col justify-between p-5 sm:col-span-7">
+                    <div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {MACHINE_HIGHLIGHTS.map((machine) => {
+                          const isActive = machine.id === activeId;
+                          return (
+                            <button
+                              key={machine.id}
+                              type="button"
+                              onClick={() => setActiveId(machine.id)}
+                              className={`rounded-sm border px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+                                isActive
+                                  ? 'border-[#D4AF37] bg-[#D4AF37]/15 text-[#E5C158]'
+                                  : 'border-white/[0.08] bg-[#0D0F13] text-[#9DA3AE] hover:border-white/20 hover:text-[#F2F3F5]'
+                              }`}
+                            >
+                              {machine.code}
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <div className="mt-4 font-mono text-[11px] text-[#E5C158]">
+                        {activeMachine.metric}
+                      </div>
+                      <h2 className="mt-1 font-display text-base font-bold text-[#F2F3F5]">
+                        {activeMachine.title}
+                      </h2>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#9DA3AE]">
+                        {activeMachine.detail}
+                      </p>
+                    </div>
+
+                    <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/[0.08] pt-3.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onAddFeaturedMachine(activeMachine.productId)
+                        }
+                        className="text-xs font-semibold text-[#E5C158] hover:underline"
+                      >
+                        + أضف الماكينة لطلب السعر
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onNavigate('cnc')}
+                        className="text-xs text-[#9DA3AE] transition-colors hover:text-[#F2F3F5]"
+                      >
+                        عرض كل الماكينات ←
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

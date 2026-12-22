@@ -1,0 +1,6 @@
+{
+  "name": "Aurex Precision | أوريكس بريسيجن",
+  "description": "منصة صناعية متكاملة لماكينات الـ CNC، مستلزمات الاسطمبات، عدد القطع واللقم الكربيد، سلك EDM، وأدوات القياس الدقيقة مربوطة مباشرة بنظام عروض الأسعار CRM.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
