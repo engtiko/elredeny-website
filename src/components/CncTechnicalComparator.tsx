@@ -8,7 +8,7 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react';
-import { buildWhatsAppUrl, usePreferences } from '../context/PreferencesContext';
+import { buildProductWhatsAppUrl, buildWhatsAppUrl, usePreferences } from '../context/PreferencesContext';
 import {
   BuyerGoalId,
   CncPerformanceScores,
@@ -157,7 +157,7 @@ export function CncTechnicalComparator({
   onClearAll,
   onNavigate: _onNavigate,
 }: CncTechnicalComparatorProps) {
-  const { isEn, t } = usePreferences();
+  const { isEn, lang, t } = usePreferences();
   const [activeGoal, setActiveGoal] = useState<BuyerGoalId>('precision_molds');
   const [differencesOnly, setDifferencesOnly] = useState(false);
 
@@ -398,7 +398,6 @@ export function CncTechnicalComparator({
                   const isRecommended =
                     selectedMachines.length >= 2 &&
                     recommendedMachineId === machine.id;
-                  const inCart = cart.some((c) => c.product.id === machine.id);
 
                   return (
                     <th
@@ -442,27 +441,15 @@ export function CncTechnicalComparator({
                       </div>
 
                       <div className="mt-3">
-                        <button
-                          type="button"
-                          onClick={() => onAddToCart(machine, 1)}
-                          className={`inline-flex w-full items-center justify-center gap-1.5 rounded-sm px-3 py-2 text-xs font-bold transition-colors ${
-                            inCart
-                              ? 'border border-[#D4AF37]/60 bg-[#D4AF37]/15 text-[#E5C158] hover:bg-[#D4AF37]/25'
-                              : 'bg-[#D4AF37] text-[#090A0C] hover:bg-[#E5C158]'
-                          }`}
+                        <a
+                          href={buildProductWhatsAppUrl(machine, lang)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-sm bg-[#168049] px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-[#106338]"
                         >
-                          {inCart ? (
-                            <>
-                              <Check className="h-3.5 w-3.5" />
-                              <span>في سلة التسعير · أضف أخرى</span>
-                            </>
-                          ) : (
-                            <>
-                              <Plus className="h-3.5 w-3.5" />
-                              <span>أضف لطلب السعر</span>
-                            </>
-                          )}
-                        </button>
+                          <MessageCircle className="h-3.5 w-3.5" />
+                          <span>{t('اطلب السعر واتساب', 'Ask price')}</span>
+                        </a>
                       </div>
                     </th>
                   );

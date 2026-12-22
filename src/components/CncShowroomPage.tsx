@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
+  ArrowLeft,
+  Check,
   Download,
   GitCompareArrows,
   Mail,
@@ -136,7 +138,7 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
 
               <button
                 type="button"
-                onClick={() => onNavigate('rfq')}
+                onClick={() => onNavigate('about')}
                 className="inline-flex items-center gap-2 rounded-sm border border-white/[0.15] bg-[#13161B] px-4 py-3 text-sm font-semibold text-[#F2F3F5] transition-colors hover:border-[#D4AF37]/60 hover:text-[#E5C158]"
               >
                 <span>طلب عرض سعر</span>
