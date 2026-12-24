@@ -14,7 +14,6 @@ import { buildWhatsAppUrl, usePreferences } from '../context/PreferencesContext'
 import { CATALOG_IMAGES, COMPANY_INFO } from '../data/catalog';
 import { PageId } from '../types';
 import { GoldenStrandsBg } from './GoldenStrandsBg';
-import { ScrambleText } from './ScrambleText';
 
 const HERO_HEADER_IMAGE =
   '/assets/aistudio/Gemini_Generated_Image_4s8q614s8q614s8q_5570eab8.jpg';
@@ -91,7 +90,7 @@ const MACHINE_HIGHLIGHTS: MachineHighlight[] = [
 ];
 
 export function InteractiveHero({ onNavigate }: InteractiveHeroProps) {
-  const { isEn, isLight, lang, t } = usePreferences();
+  const { isEn, isLight, t } = usePreferences();
   const trackRef = useRef<HTMLElement>(null);
   const [activeId, setActiveId] = useState<string>('ycm');
 
@@ -161,7 +160,7 @@ export function InteractiveHero({ onNavigate }: InteractiveHeroProps) {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0e0904] to-transparent"
         />
 
-        {/* ===== PHASE 1: Open Floating Centered Hero Typography ===== */}
+        {/* ===== PHASE 1: Open Floating Centered Hero Typography on Transparent Glass ===== */}
         <motion.div
           style={{
             opacity: heroOpacity,
@@ -169,81 +168,75 @@ export function InteractiveHero({ onNavigate }: InteractiveHeroProps) {
             pointerEvents: heroPointer,
             visibility: heroVis,
           }}
-          className="relative z-20 mx-auto flex w-full max-w-4xl flex-col items-center px-5 text-center sm:px-8"
+          className="relative z-20 mx-auto w-full max-w-4xl px-4 sm:px-8"
         >
-          <div className="ambrel-eyebrow mb-5 justify-center">
-            <span className="ambrel-eyebrow-ring" aria-hidden="true" />
-            <ScrambleText
-              text={t(
-                'ELREDENY CNC · حلول التصنيع والتقسية الصناعية',
-                'ELREDENY CNC · INDUSTRIAL HARDENING & SOLUTIONS'
-              )}
-              lang={lang}
-              speedMs={16}
-              className="font-mono tracking-[0.16em] text-[#e7bd64]"
-            />
-          </div>
-
-          <h1 className="font-display flex flex-col items-center gap-2 tracking-tight text-[#f5f4f7] sm:gap-3">
-            <span className="block text-4xl leading-[1.12] font-extrabold text-[#f7e6c4] drop-shadow-[0_0_28px_rgba(231,189,100,0.22)] sm:text-6xl lg:text-7xl">
-              <ScrambleText
-                text={t('شركة الرديني', 'El Redeny Company')}
-                lang={lang}
-                delayMs={80}
-                speedMs={24}
-              />
-            </span>
-            <span className="block max-w-3xl text-lg leading-[1.35] font-semibold text-[#f5f4f7]/92 sm:text-2xl lg:text-3xl">
-              {t(
-                'ماكينات الـ CNC ومستلزمات الاسطمبات بدقة هندسية',
-                'CNC Machines, Mold Supplies & Precision Tooling'
-              )}
-            </span>
-          </h1>
-
-          <p className="mt-5 max-w-2xl text-xs leading-relaxed text-[#f5f4f7]/68 sm:text-sm lg:text-[15px]">
-            {t(
-              'توريد ماكينات التفريز والخراطة CNC، مستلزمات الاسطمبات، عدد القطع والكربيد، خامات التلميع، سلك ومستهلكات EDM، أدوات القياس الدقيقة، وقسم متكامل لتصنيع قطع الغيار بالـ CNC.',
-              'Supplying CNC milling and turning centers, mold accessories, carbide cutting tools, polishing systems, EDM wire, metrology tools, and custom CNC spare parts manufacturing.'
-            )}
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => onNavigate('cnc')}
-              className="ambrel-btn-pri"
-            >
-              <span>{t('تصفح معرض CNC', 'EXPLORE CNC SHOWROOM')}</span>
-              <span className="ambrel-btn-orb" aria-hidden="true">
-                {isEn ? <ArrowRight className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+          <div className="ambrel-hero-glass mx-auto flex w-full flex-col items-center rounded-3xl px-6 py-7 text-center sm:px-12 sm:py-10">
+            <div className="ambrel-eyebrow mb-4 justify-center">
+              <span className="ambrel-eyebrow-ring" aria-hidden="true" />
+              <span className="font-mono tracking-[0.16em] text-[#e7bd64]">
+                {t(
+                  'ELREDENY CNC · حلول التصنيع والتقسية الصناعية',
+                  'ELREDENY CNC · INDUSTRIAL HARDENING & SOLUTIONS'
+                )}
               </span>
-            </button>
+            </div>
 
-            <a
-              href={buildWhatsAppUrl(
-                t(
-                  'السلام عليكم شركة الرديني، أرغب في طلب عرض سعر.',
-                  'Hello El Redeny Company, I would like to request a quotation.'
-                )
+            <h1 className="font-display flex w-full flex-col items-center gap-2.5 text-center tracking-tight text-[#f5f4f7] sm:gap-3">
+              <span className="block w-full text-center text-3xl leading-[1.2] font-extrabold whitespace-nowrap text-[#f7e6c4] drop-shadow-[0_0_24px_rgba(231,189,100,0.2)] sm:text-5xl lg:text-6xl">
+                {t('شركة الرديني', 'El Redeny Company')}
+              </span>
+              <span className="block w-full max-w-2xl text-center text-base leading-[1.4] font-semibold text-[#f5f4f7]/92 sm:text-xl lg:text-2xl">
+                {t(
+                  'ماكينات الـ CNC ومستلزمات الاسطمبات بدقة هندسية',
+                  'CNC Machines, Mold Supplies & Precision Tooling'
+                )}
+              </span>
+            </h1>
+
+            <p className="mx-auto mt-4 max-w-2xl text-center text-xs leading-relaxed text-[#f5f4f7]/70 sm:text-sm lg:text-[15px]">
+              {t(
+                'توريد ماكينات التفريز والخراطة CNC، مستلزمات الاسطمبات، عدد القطع والكربيد، خامات التلميع، سلك ومستهلكات EDM، أدوات القياس الدقيقة، وقسم متكامل لتصنيع قطع الغيار بالـ CNC.',
+                'Supplying CNC milling and turning centers, mold accessories, carbide cutting tools, polishing systems, EDM wire, metrology tools, and custom CNC spare parts manufacturing.'
               )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ambrel-btn-sec"
-            >
-              <MessageCircle className="h-4 w-4 text-[#e7bd64]" />
-              <span>{t('اطلب عرض سعر واتساب', 'WHATSAPP QUOTE')}</span>
-            </a>
+            </p>
 
-            <a
-              href={COMPANY_INFO.catalogPdfUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ambrel-btn-sec"
-            >
-              <Download className="h-4 w-4 text-[#f7e6c4]" />
-              <span>{t('الكتالوج PDF', 'CATALOG PDF')}</span>
-            </a>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => onNavigate('cnc')}
+                className="ambrel-btn-pri"
+              >
+                <span>{t('تصفح معرض CNC', 'EXPLORE CNC SHOWROOM')}</span>
+                <span className="ambrel-btn-orb" aria-hidden="true">
+                  {isEn ? <ArrowRight className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+                </span>
+              </button>
+
+              <a
+                href={buildWhatsAppUrl(
+                  t(
+                    'السلام عليكم شركة الرديني، أرغب في طلب عرض سعر.',
+                    'Hello El Redeny Company, I would like to request a quotation.'
+                  )
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ambrel-btn-sec"
+              >
+                <MessageCircle className="h-4 w-4 text-[#e7bd64]" />
+                <span>{t('اطلب عرض سعر واتساب', 'WHATSAPP QUOTE')}</span>
+              </a>
+
+              <a
+                href={COMPANY_INFO.catalogPdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ambrel-btn-sec"
+              >
+                <Download className="h-4 w-4 text-[#f7e6c4]" />
+                <span>{t('الكتالوج PDF', 'CATALOG PDF')}</span>
+              </a>
+            </div>
           </div>
         </motion.div>
 
