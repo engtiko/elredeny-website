@@ -484,7 +484,7 @@ export function GoldenStrandsBg({ className = '' }: GoldenStrandsBgProps) {
       const dt = Math.min(64, now - last);
       last = now;
       const elapsed = (now - t0) / 1000;
-      const scrollNorm = clamp(window.scrollY / Math.max(1, window.innerHeight * 0.9), 0, 2);
+      const scrollNorm = clamp(window.scrollY / Math.max(1, window.innerHeight * 1.45), 0, 2);
       sSm = RM ? scrollNorm : sSm + (scrollNorm - sSm) * Math.exp(-dt / 180);
 
       const VP = M.mul(M.persp(FOV, W / H, 0.05, 60), M.tr(0, 0, -CAMZ));

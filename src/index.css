@@ -194,6 +194,15 @@ html.light .ambrel-btn-sec:hover {
   -webkit-backdrop-filter: blur(12px);
   transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
 }
+.ambrel-nav-group {
+  background: rgba(21, 18, 16, 0.72);
+  border: 1px solid rgba(255, 240, 215, 0.08);
+}
+html.light .ambrel-nav-group {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(26, 20, 13, 0.12);
+  box-shadow: 0 4px 18px rgba(26, 20, 13, 0.06);
+}
 .ambrel-nav-pill:hover {
   border-color: rgba(231, 189, 100, 0.45);
   background: rgba(54, 46, 36, 0.92);

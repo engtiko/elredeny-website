@@ -55,7 +55,7 @@ export function TopBar({ activePage, onNavigate }: TopBarProps) {
         {/* Zone 2: Desktop Single-Line Ambrel Navigation */}
         <nav
           aria-label={t('التنقل الرئيسي', 'Main navigation')}
-          className="hidden items-center gap-1 rounded-full border border-[#fff0d7]/[0.08] bg-[#151210]/70 px-2 py-1.5 backdrop-blur-md lg:flex"
+          className="ambrel-nav-group hidden items-center gap-1 rounded-full px-2 py-1.5 backdrop-blur-md lg:flex"
         >
           {navItems.map((item) => {
             const isActive = activePage === item.id;

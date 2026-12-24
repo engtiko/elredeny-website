@@ -1,6 +1,15 @@
 import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { ArrowLeft, ArrowRight, Download, Mail, MessageCircle, Phone, Plus } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ChevronDown,
+  Download,
+  Mail,
+  MessageCircle,
+  Phone,
+  Plus,
+} from 'lucide-react';
 import { buildWhatsAppUrl, usePreferences } from '../context/PreferencesContext';
 import { CATALOG_IMAGES, COMPANY_INFO } from '../data/catalog';
 import { PageId } from '../types';
@@ -83,261 +92,312 @@ const MACHINE_HIGHLIGHTS: MachineHighlight[] = [
 
 export function InteractiveHero({ onNavigate }: InteractiveHeroProps) {
   const { isEn, isLight, lang, t } = usePreferences();
-  const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLElement>(null);
   const [activeId, setActiveId] = useState<string>('ycm');
 
   const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
+    target: trackRef,
+    offset: ['start start', 'end end'],
   });
 
-  const bannerScale = useTransform(scrollYProgress, [0, 1], [1.0, 1.05]);
-  const bannerY = useTransform(scrollYProgress, [0, 1], [0, 26]);
+  // Phase 1: Initial hero text rises slightly & fades out as the golden rays sweep
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.28, 0.42], [1, 0.45, 0]);
+  const heroY = useTransform(scrollYProgress, [0, 0.42], [0, -64]);
+  const heroPointer = useTransform(scrollYProgress, (v) => (v > 0.34 ? 'none' : 'auto'));
+
+  // Subtle ambient background image fades gracefully on scroll so strands dominate
+  const bgOpacity = useTransform(scrollYProgress, [0, 0.5], [isLight ? 0.14 : 0.2, 0.04]);
+
+  // Phase 2: Ambrel-style 3D perspective showcase card rises flat at the end of scroll
+  const cardOpacity = useTransform(scrollYProgress, [0.3, 0.55, 1], [0, 1, 1]);
+  const cardY = useTransform(scrollYProgress, [0.3, 0.68, 1], [110, 0, 0]);
+  const cardRotateX = useTransform(scrollYProgress, [0.3, 0.72, 1], [28, 0, 0]);
+  const cardScale = useTransform(scrollYProgress, [0.3, 0.72, 1], [0.9, 1, 1]);
+  const cardPointer = useTransform(scrollYProgress, (v) => (v < 0.38 ? 'none' : 'auto'));
+
+  const scrollCueOpacity = useTransform(scrollYProgress, [0, 0.12], [1, 0]);
 
   const activeMachine =
     MACHINE_HIGHLIGHTS.find((m) => m.id === activeId) ?? MACHINE_HIGHLIGHTS[0];
 
+  const handleScrollToCard = () => {
+    const el = trackRef.current;
+    if (!el) return;
+    const top = el.offsetTop + el.offsetHeight - window.innerHeight;
+    window.scrollTo({ top, behavior: 'smooth' });
+  };
+
   return (
     <section
-      ref={sectionRef}
-      className="relative overflow-hidden border-b border-[#fff0d7]/[0.08] bg-[#0e0904]"
+      ref={trackRef}
+      className="relative h-[260vh] border-b border-[#fff0d7]/[0.08] bg-[#0e0904]"
     >
-      {/* Full-Bleed Ambrel WebGL2 Golden Strands + Subtle Banner Stage */}
-      <div className="relative w-full overflow-hidden border-b border-[#fff0d7]/[0.08] bg-[#0a0703]">
-        <div className="relative mx-auto flex min-h-[480px] max-w-[1440px] items-end sm:min-h-[540px] lg:min-h-[620px] lg:items-center">
-          {/* Atmospheric machine banner blended subtly behind WebGL2 strands */}
-          <motion.img
-            src={HERO_HEADER_IMAGE}
-            alt="شركة الرديني — ELREDENY CNC Industrial Hardening & CNC Solutions"
-            referrerPolicy="no-referrer"
-            style={{ scale: bannerScale, y: bannerY }}
-            className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity ${
-              isLight ? 'opacity-20' : 'opacity-28 mix-blend-luminosity'
-            }`}
-          />
+      {/* Sticky Full-Viewport Ambrel Stage */}
+      <div className="sticky top-0 flex h-[100svh] w-full flex-col items-center justify-center overflow-hidden bg-[#0a0703]">
+        {/* Atmospheric CNC image very faintly blended behind strands */}
+        <motion.img
+          src={HERO_HEADER_IMAGE}
+          alt=""
+          aria-hidden="true"
+          referrerPolicy="no-referrer"
+          style={{ opacity: bgOpacity }}
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center mix-blend-luminosity"
+        />
 
-          {/* Live WebGL2 Golden Filament Strands Canvas */}
-          <div className="pointer-events-none absolute inset-0">
-            <GoldenStrandsBg className={isLight ? 'opacity-75' : 'opacity-95'} />
-          </div>
-
-          {/* Warm Espresso Readability Scrim & Vignettes */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0e0904] via-[#0e0904]/30 to-[#0e0904]/25"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#0e0904]/70 to-transparent"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#0e0904]/70 to-transparent"
-          />
-
-          {/* Ambrel Glass Overlay Content */}
-          <div className="relative z-10 w-full px-4 py-10 sm:px-7 sm:py-14 lg:px-10">
-            <div className="ambrel-wipe-in liquid-glass-card max-w-2xl space-y-4 rounded-2xl p-6 sm:space-y-5 sm:p-8">
-              <div className="ambrel-eyebrow">
-                <span className="ambrel-eyebrow-ring" aria-hidden="true" />
-                <ScrambleText
-                  text={t(
-                    'ELREDENY CNC · حلول التصنيع والتقسية الصناعية',
-                    'ELREDENY CNC · INDUSTRIAL HARDENING & SOLUTIONS'
-                  )}
-                  lang={lang}
-                  speedMs={18}
-                  className="font-mono tracking-[0.14em] text-[#e7bd64]"
-                />
-              </div>
-
-              <h1 className="font-display text-2xl leading-[1.22] font-bold tracking-tight text-[#f5f4f7] sm:text-3xl lg:text-[2.35rem]">
-                <ScrambleText
-                  text={t(
-                    'شركة الرديني — ماكينات الـ CNC ومستلزمات الاسطمبات بدقة هندسية',
-                    'El Redeny Company — CNC Machines, Mold Supplies & Precision Tooling'
-                  )}
-                  lang={lang}
-                  delayMs={120}
-                  speedMs={16}
-                />
-              </h1>
-
-              <p className="text-xs leading-relaxed text-[#f5f4f7]/70 sm:text-sm lg:text-[15px]">
-                {t(
-                  'توريد ماكينات التفريز والخراطة CNC، مستلزمات الاسطمبات، عدد القطع والكربيد، خامات التلميع، سلك ومستهلكات EDM، أدوات القياس الدقيقة، وقسم متكامل لتصنيع قطع الغيار بالـ CNC.',
-                  'Supplying CNC milling and turning centers, mold accessories, carbide cutting tools, polishing systems, EDM wire, metrology tools, and custom CNC spare parts manufacturing.'
-                )}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('cnc')}
-                  className="ambrel-btn-pri"
-                >
-                  <span>{t('تصفح معرض CNC', 'EXPLORE CNC SHOWROOM')}</span>
-                  <span className="ambrel-btn-orb" aria-hidden="true">
-                    {isEn ? <ArrowRight className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-                  </span>
-                </button>
-
-                <a
-                  href={buildWhatsAppUrl(
-                    t(
-                      'السلام عليكم شركة الرديني، أرغب في طلب عرض سعر.',
-                      'Hello El Redeny Company, I would like to request a quotation.'
-                    )
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ambrel-btn-sec"
-                >
-                  <MessageCircle className="h-4 w-4 text-[#e7bd64]" />
-                  <span>{t('اطلب عرض سعر واتساب', 'WHATSAPP QUOTE')}</span>
-                </a>
-
-                <a
-                  href={COMPANY_INFO.catalogPdfUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ambrel-btn-sec"
-                >
-                  <Download className="h-4 w-4 text-[#f7e6c4]" />
-                  <span>{t('الكتالوج PDF', 'CATALOG PDF')}</span>
-                </a>
-              </div>
-            </div>
-          </div>
+        {/* Full-Bleed Live WebGL2 Golden Filament Strands */}
+        <div className="pointer-events-none absolute inset-0">
+          <GoldenStrandsBg className={isLight ? 'opacity-80' : 'opacity-100'} />
         </div>
-      </div>
 
-      {/* Interactive Quick CNC Showroom Command Bar (Ambrel Obsidian Card) */}
-      <div className="industrial-grid-bg bg-[#0e0904]">
-        <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-7 lg:px-10 lg:py-10">
-          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
-            {/* Quick Direct Sales Info Strip */}
-            <div className="space-y-3 lg:col-span-4">
-              <div className="ambrel-eyebrow">
+        {/* Soft warm vignettes for crisp text legibility without hiding rays */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(14,9,4,0.38)_0%,rgba(14,9,4,0.08)_55%,rgba(14,9,4,0.68)_100%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0e0904] to-transparent"
+        />
+
+        {/* ===== PHASE 1: Open Floating Centered Hero Typography ===== */}
+        <motion.div
+          style={{ opacity: heroOpacity, y: heroY, pointerEvents: heroPointer }}
+          className="relative z-20 mx-auto flex w-full max-w-4xl flex-col items-center px-5 text-center sm:px-8"
+        >
+          <div className="ambrel-eyebrow mb-5 justify-center">
+            <span className="ambrel-eyebrow-ring" aria-hidden="true" />
+            <ScrambleText
+              text={t(
+                'ELREDENY CNC · حلول التصنيع والتقسية الصناعية',
+                'ELREDENY CNC · INDUSTRIAL HARDENING & SOLUTIONS'
+              )}
+              lang={lang}
+              speedMs={16}
+              className="font-mono tracking-[0.16em] text-[#e7bd64]"
+            />
+          </div>
+
+          <h1 className="font-display flex flex-col items-center gap-2 tracking-tight text-[#f5f4f7] sm:gap-3">
+            <span className="block text-4xl leading-[1.12] font-extrabold text-[#f7e6c4] drop-shadow-[0_0_28px_rgba(231,189,100,0.22)] sm:text-6xl lg:text-7xl">
+              <ScrambleText
+                text={t('شركة الرديني', 'El Redeny Company')}
+                lang={lang}
+                delayMs={80}
+                speedMs={24}
+              />
+            </span>
+            <span className="block max-w-3xl text-lg leading-[1.35] font-semibold text-[#f5f4f7]/92 sm:text-2xl lg:text-3xl">
+              {t(
+                'ماكينات الـ CNC ومستلزمات الاسطمبات بدقة هندسية',
+                'CNC Machines, Mold Supplies & Precision Tooling'
+              )}
+            </span>
+          </h1>
+
+          <p className="mt-5 max-w-2xl text-xs leading-relaxed text-[#f5f4f7]/68 sm:text-sm lg:text-[15px]">
+            {t(
+              'توريد ماكينات التفريز والخراطة CNC، مستلزمات الاسطمبات، عدد القطع والكربيد، خامات التلميع، سلك ومستهلكات EDM، أدوات القياس الدقيقة، وقسم متكامل لتصنيع قطع الغيار بالـ CNC.',
+              'Supplying CNC milling and turning centers, mold accessories, carbide cutting tools, polishing systems, EDM wire, metrology tools, and custom CNC spare parts manufacturing.'
+            )}
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => onNavigate('cnc')}
+              className="ambrel-btn-pri"
+            >
+              <span>{t('تصفح معرض CNC', 'EXPLORE CNC SHOWROOM')}</span>
+              <span className="ambrel-btn-orb" aria-hidden="true">
+                {isEn ? <ArrowRight className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+              </span>
+            </button>
+
+            <a
+              href={buildWhatsAppUrl(
+                t(
+                  'السلام عليكم شركة الرديني، أرغب في طلب عرض سعر.',
+                  'Hello El Redeny Company, I would like to request a quotation.'
+                )
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ambrel-btn-sec"
+            >
+              <MessageCircle className="h-4 w-4 text-[#e7bd64]" />
+              <span>{t('اطلب عرض سعر واتساب', 'WHATSAPP QUOTE')}</span>
+            </a>
+
+            <a
+              href={COMPANY_INFO.catalogPdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ambrel-btn-sec"
+            >
+              <Download className="h-4 w-4 text-[#f7e6c4]" />
+              <span>{t('الكتالوج PDF', 'CATALOG PDF')}</span>
+            </a>
+          </div>
+        </motion.div>
+
+        {/* Scroll Cue */}
+        <motion.button
+          type="button"
+          onClick={handleScrollToCard}
+          style={{ opacity: scrollCueOpacity }}
+          aria-label={t('انتقل للأسفل', 'Scroll down')}
+          className="absolute bottom-7 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1.5 text-[#f7e6c4]/75 transition-colors hover:text-[#e7bd64]"
+        >
+          <span className="font-mono text-[10px] tracking-[0.22em] uppercase">
+            {t('اسحب للاستكشاف', 'SCROLL')}
+          </span>
+          <ChevronDown className="h-4 w-4 animate-bounce" />
+        </motion.button>
+
+        {/* ===== PHASE 2: Ambrel 3D Perspective El Redeny Showcase Card ===== */}
+        <motion.div
+          style={{
+            opacity: cardOpacity,
+            pointerEvents: cardPointer,
+            perspective: 1400,
+          }}
+          className="absolute inset-0 z-30 flex items-center justify-center px-3 pt-16 pb-6 sm:px-6 lg:px-8"
+        >
+          <motion.div
+            style={{
+              y: cardY,
+              rotateX: cardRotateX,
+              scale: cardScale,
+              transformOrigin: '50% 0%',
+            }}
+            className="w-full max-w-[1180px] overflow-hidden rounded-2xl border border-[#fff0d7]/[0.1] bg-[#151210]/94 shadow-[0_32px_90px_rgba(0,0,0,0.72)] backdrop-blur-xl"
+          >
+            {/* Card Centered Title Header */}
+            <div className="border-b border-[#fff0d7]/[0.08] bg-gradient-to-b from-[#1a1510]/85 to-[#151210]/70 px-5 py-6 text-center sm:px-8 sm:py-7">
+              <div className="ambrel-eyebrow mb-3 justify-center">
                 <span className="ambrel-eyebrow-ring" aria-hidden="true" />
-                <span className="font-mono text-[#e7bd64]">
-                  {t('تواصل مباشر مع المبيعات', 'DIRECT SALES DESK')}
+                <span className="font-mono tracking-[0.18em] text-[#e7bd64]">
+                  ELREDENY CNC
                 </span>
               </div>
-              <p className="text-sm leading-relaxed text-[#f5f4f7]/62">
+              <h2 className="font-display flex flex-col items-center gap-1.5 text-[#f5f4f7]">
+                <span className="block text-2xl font-extrabold text-[#f7e6c4] sm:text-4xl">
+                  {t('شركة الرديني', 'El Redeny Company')}
+                </span>
+                <span className="block text-sm font-semibold text-[#f5f4f7]/90 sm:text-lg lg:text-xl">
+                  {t(
+                    'ماكينات الـ CNC ومستلزمات الاسطمبات بدقة هندسية',
+                    'CNC Machines, Mold Supplies & Precision Tooling'
+                  )}
+                </span>
+              </h2>
+              <p className="mx-auto mt-2.5 max-w-2xl text-xs leading-relaxed text-[#f5f4f7]/62 sm:text-sm">
                 {t(
                   'تصفّح أبرز طرازات الماكينات المتوفرة بالكتالوج أو تواصل هاتفياً وبالبريد الرسمي لتأكيد التوفر والمواصفات.',
                   'Preview our featured CNC machines or contact sales directly for availability and official quotations.'
                 )}
               </p>
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs text-[#f5f4f7]/65">
-                <a
-                  href={`tel:${COMPANY_INFO.phones[0].international}`}
-                  className="inline-flex items-center gap-1.5 font-mono tabular-nums transition-colors hover:text-[#f7e6c4]"
-                  dir="ltr"
-                >
-                  <Phone className="h-3.5 w-3.5 text-[#e7bd64]" />
-                  <span>{COMPANY_INFO.phones[0].display}</span>
-                </a>
-                <a
-                  href={`tel:${COMPANY_INFO.phones[1].international}`}
-                  className="inline-flex items-center gap-1.5 font-mono tabular-nums transition-colors hover:text-[#f7e6c4]"
-                  dir="ltr"
-                >
-                  <Phone className="h-3.5 w-3.5 text-[#e7bd64]" />
-                  <span>{COMPANY_INFO.phones[1].display}</span>
-                </a>
-                <a
-                  href={`mailto:${COMPANY_INFO.email}`}
-                  className="inline-flex items-center gap-1.5 font-mono transition-colors hover:text-[#f7e6c4]"
-                  dir="ltr"
-                >
-                  <Mail className="h-3.5 w-3.5 text-[#e7bd64]" />
-                  <span>{COMPANY_INFO.email}</span>
-                </a>
-              </div>
             </div>
 
-            {/* Interactive Featured CNC Machine Preview Card */}
-            <div className="lg:col-span-8">
-              <div className="overflow-hidden rounded-2xl border border-[#fff0d7]/[0.08] bg-[#151210] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
-                <div className="grid grid-cols-1 sm:grid-cols-12">
-                  <div className="flex aspect-[4/3] items-center justify-center border-b border-[#fff0d7]/[0.08] bg-[#0a0703] p-3 sm:col-span-5 sm:aspect-auto sm:border-b-0 sm:border-l">
-                    <motion.img
-                      key={activeMachine.image}
-                      src={activeMachine.image}
-                      alt={isEn ? activeMachine.titleEn : activeMachine.title}
-                      referrerPolicy="no-referrer"
-                      initial={{ opacity: 0.35, scale: 0.97 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.35 }}
-                      className="h-full max-h-[210px] w-full object-contain"
-                    />
+            {/* Interactive Featured CNC Machine Showcase Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-12">
+              <div className="flex aspect-[16/10] items-center justify-center border-b border-[#fff0d7]/[0.08] bg-[#0a0703] p-4 lg:col-span-5 lg:aspect-auto lg:border-b-0 lg:border-l">
+                <motion.img
+                  key={activeMachine.image}
+                  src={activeMachine.image}
+                  alt={isEn ? activeMachine.titleEn : activeMachine.title}
+                  referrerPolicy="no-referrer"
+                  initial={{ opacity: 0.35, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.35 }}
+                  className="h-full max-h-[250px] w-full object-contain"
+                />
+              </div>
+
+              <div className="flex flex-col justify-between p-5 sm:p-6 lg:col-span-7">
+                <div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {MACHINE_HIGHLIGHTS.map((machine) => {
+                      const isActive = machine.id === activeId;
+                      return (
+                        <button
+                          key={machine.id}
+                          type="button"
+                          onClick={() => setActiveId(machine.id)}
+                          className={`rounded-full border px-3 py-1 font-mono text-[11px] font-semibold transition-all ${
+                            isActive
+                              ? 'border-[#e7bd64]/65 bg-[#e7bd64]/16 text-[#f7e6c4] shadow-[0_0_16px_rgba(231,189,100,0.18)]'
+                              : 'border-[#fff0d7]/[0.08] bg-[#120d08] text-[#f5f4f7]/62 hover:border-[#fff0d7]/20 hover:text-[#f5f4f7]'
+                          }`}
+                        >
+                          {machine.code}
+                        </button>
+                      );
+                    })}
                   </div>
 
-                  <div className="flex flex-col justify-between p-5 sm:col-span-7 sm:p-6">
-                    <div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {MACHINE_HIGHLIGHTS.map((machine) => {
-                          const isActive = machine.id === activeId;
-                          return (
-                            <button
-                              key={machine.id}
-                              type="button"
-                              onClick={() => setActiveId(machine.id)}
-                              className={`rounded-full border px-3 py-1 font-mono text-[11px] font-semibold transition-all ${
-                                isActive
-                                  ? 'border-[#e7bd64]/65 bg-[#e7bd64]/16 text-[#f7e6c4] shadow-[0_0_16px_rgba(231,189,100,0.18)]'
-                                  : 'border-[#fff0d7]/[0.08] bg-[#120d08] text-[#f5f4f7]/62 hover:border-[#fff0d7]/20 hover:text-[#f5f4f7]'
-                              }`}
-                            >
-                              {machine.code}
-                            </button>
-                          );
-                        })}
-                      </div>
+                  <div className="mt-4 font-mono text-[11px] tracking-wider text-[#e7bd64]">
+                    {activeMachine.metric}
+                  </div>
+                  <h3 className="mt-1 font-display text-lg font-bold text-[#f5f4f7] sm:text-xl">
+                    {isEn ? activeMachine.titleEn : activeMachine.title}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-[#f5f4f7]/65 sm:text-sm">
+                    {isEn ? activeMachine.detailEn : activeMachine.detail}
+                  </p>
+                </div>
 
-                      <div className="mt-4 font-mono text-[11px] tracking-wider text-[#e7bd64]">
-                        {activeMachine.metric}
-                      </div>
-                      <h2 className="mt-1 font-display text-base font-bold text-[#f5f4f7]">
-                        {isEn ? activeMachine.titleEn : activeMachine.title}
-                      </h2>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#f5f4f7]/62">
-                        {isEn ? activeMachine.detailEn : activeMachine.detail}
-                      </p>
-                    </div>
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#fff0d7]/[0.08] pt-4">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#f5f4f7]/65">
+                    <a
+                      href={`tel:${COMPANY_INFO.phones[0].international}`}
+                      className="inline-flex items-center gap-1.5 font-mono tabular-nums transition-colors hover:text-[#f7e6c4]"
+                      dir="ltr"
+                    >
+                      <Phone className="h-3.5 w-3.5 text-[#e7bd64]" />
+                      <span>{COMPANY_INFO.phones[0].display}</span>
+                    </a>
+                    <a
+                      href={`mailto:${COMPANY_INFO.email}`}
+                      className="inline-flex items-center gap-1.5 font-mono transition-colors hover:text-[#f7e6c4]"
+                      dir="ltr"
+                    >
+                      <Mail className="h-3.5 w-3.5 text-[#e7bd64]" />
+                      <span>{COMPANY_INFO.email}</span>
+                    </a>
+                  </div>
 
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#fff0d7]/[0.08] pt-3.5">
-                      <a
-                        href={buildWhatsAppUrl(
-                          t(
-                            `السلام عليكم شركة الرديني، أرغب في معرفة سعر وتوفر الماكينة: ${activeMachine.code}`,
-                            `Hello El Redeny Company, I would like a quote for machine: ${activeMachine.code}`
-                          )
-                        )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#e7bd64] hover:text-[#f7e6c4] hover:underline"
-                      >
-                        <MessageCircle className="h-3.5 w-3.5" />
-                        <span>{t('اسأل عن سعر الماكينة واتساب', 'Ask price on WhatsApp')}</span>
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => onNavigate('cnc')}
-                        className="inline-flex items-center gap-1 text-xs text-[#f5f4f7]/62 transition-colors hover:text-[#f7e6c4]"
-                      >
-                        <span>{t('عرض كل الماكينات', 'All machines')}</span>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <a
+                      href={buildWhatsAppUrl(
+                        t(
+                          `السلام عليكم شركة الرديني، أرغب في معرفة سعر وتوفر الماكينة: ${activeMachine.code}`,
+                          `Hello El Redeny Company, I would like a quote for machine: ${activeMachine.code}`
+                        )
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ambrel-btn-sec h-9 px-4 text-xs"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5 text-[#e7bd64]" />
+                      <span>{t('اسأل عن السعر', 'Ask Price')}</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('cnc')}
+                      className="ambrel-btn-pri h-9 gap-2.5 pr-1.5 pl-4 text-xs"
+                    >
+                      <span>{t('معرض الماكينات', 'All Machines')}</span>
+                      <span className="ambrel-btn-orb h-6 w-6 min-w-6" aria-hidden="true">
                         {isEn ? <ArrowRight className="h-3.5 w-3.5" /> : <ArrowLeft className="h-3.5 w-3.5" />}
-                      </button>
-                    </div>
+                      </span>
+                    </button>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );
