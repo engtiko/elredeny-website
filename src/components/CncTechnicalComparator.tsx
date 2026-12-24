@@ -256,20 +256,20 @@ export function CncTechnicalComparator({
   return (
     <section
       id="cnc-comparator"
-      className="scroll-mt-20 border-b border-white/[0.08] bg-[#0B0D11] py-12 lg:py-16"
+      className="scroll-mt-20 border-b border-[#fff0d7]/[0.08] bg-[#120d08] py-12 lg:py-16"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         {/* Comparator Header */}
-        <div className="flex flex-col justify-between gap-5 border-b border-white/[0.08] pb-6 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-5 border-b border-[#fff0d7]/[0.08] pb-6 lg:flex-row lg:items-end">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 font-mono text-xs tracking-widest text-[#E5C158] uppercase">
+            <div className="inline-flex items-center gap-2 font-mono text-xs tracking-widest text-[#e7bd64] uppercase">
               <GitCompareArrows className="h-3.5 w-3.5" />
               <span>ADVANCED CNC TECHNICAL COMPARISON · {selectedMachines.length}/4</span>
             </div>
-            <h2 className="font-display text-2xl font-extrabold text-[#F2F3F5] sm:text-3xl">
+            <h2 className="font-display text-2xl font-extrabold text-[#f5f4f7] sm:text-3xl">
               جدول المقارنة الفنية المتقدمة بين ماكينات CNC
             </h2>
-            <p className="max-w-2xl text-xs leading-relaxed text-[#9DA3AE] sm:text-sm">
+            <p className="max-w-2xl text-xs leading-relaxed text-[#c8c0b4] sm:text-sm">
               قارن المواصفات الميكانيكية ومؤشرات الأداء الهندسي جنباً إلى جنب،
               واختر هدف التشغيل لتحديد الماكينة الأنسب لخط إنتاجك.
             </p>
@@ -287,13 +287,13 @@ export function CncTechnicalComparator({
                       e.target.value = '';
                     }
                   }}
-                  className="rounded-sm border border-[#D4AF37]/45 bg-[#13161B] py-2 pr-3 pl-8 text-xs font-semibold text-[#E5C158] focus:border-[#D4AF37] focus:outline-none"
+                  className="rounded-sm border border-[#e7bd64]/45 bg-[#151210] py-2 pr-3 pl-8 text-xs font-semibold text-[#e7bd64] focus:border-[#e7bd64] focus:outline-none"
                 >
                   <option value="" disabled>
                     + إضافة ماكينة للمقارنة
                   </option>
                   {unselectedMachines.map((m) => (
-                    <option key={m.id} value={m.id} className="bg-[#13161B] text-[#F2F3F5]">
+                    <option key={m.id} value={m.id} className="bg-[#151210] text-[#f5f4f7]">
                       {m.brand} — {m.sku}
                     </option>
                   ))}
@@ -307,8 +307,8 @@ export function CncTechnicalComparator({
               disabled={selectedMachines.length < 2}
               className={`inline-flex items-center gap-2 rounded-sm border px-3.5 py-2 text-xs font-semibold transition-colors disabled:opacity-40 ${
                 differencesOnly
-                  ? 'border-[#D4AF37] bg-[#D4AF37]/15 text-[#E5C158]'
-                  : 'border-white/[0.12] bg-[#13161B] text-[#9DA3AE] hover:text-[#F2F3F5]'
+                  ? 'border-[#e7bd64] bg-[#e7bd64]/15 text-[#e7bd64]'
+                  : 'border-[#fff0d7]/[0.12] bg-[#151210] text-[#c8c0b4] hover:text-[#f5f4f7]'
               }`}
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -318,7 +318,7 @@ export function CncTechnicalComparator({
             <button
               type="button"
               onClick={onClearAll}
-              className="rounded-sm border border-white/[0.1] bg-[#13161B] px-3.5 py-2 text-xs font-medium text-[#9DA3AE] transition-colors hover:border-rose-500/40 hover:text-rose-300"
+              className="rounded-sm border border-[#fff0d7]/[0.1] bg-[#151210] px-3.5 py-2 text-xs font-medium text-[#c8c0b4] transition-colors hover:border-rose-500/40 hover:text-rose-300"
             >
               مسح المقارنة
             </button>
@@ -327,10 +327,10 @@ export function CncTechnicalComparator({
 
         {/* Smart Buyer Goal Recommendation Strip */}
         {selectedMachines.length >= 2 && (
-          <div className="mt-6 rounded-sm border border-[#D4AF37]/25 bg-[#13161B] p-5">
+          <div className="mt-6 rounded-sm border border-[#e7bd64]/25 bg-[#151210] p-5">
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
               <div className="space-y-2.5">
-                <div className="text-xs font-semibold text-[#E5C158]">
+                <div className="text-xs font-semibold text-[#e7bd64]">
                   مساعد قرار الشراء — حدد أولوية التشغيل في مصنعك:
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -343,8 +343,8 @@ export function CncTechnicalComparator({
                         onClick={() => setActiveGoal(goal.id)}
                         className={`rounded-sm border px-3 py-1.5 text-xs font-semibold transition-colors ${
                           isActive
-                            ? 'border-[#D4AF37] bg-[#D4AF37] text-[#090A0C]'
-                            : 'border-white/[0.1] bg-[#0D0F13] text-[#9DA3AE] hover:border-white/25 hover:text-[#F2F3F5]'
+                            ? 'border-[#e7bd64] bg-[#e7bd64] text-[#0e0904]'
+                            : 'border-[#fff0d7]/[0.1] bg-[#120d08] text-[#c8c0b4] hover:border-white/25 hover:text-[#f5f4f7]'
                         }`}
                       >
                         {goal.label}
@@ -355,10 +355,10 @@ export function CncTechnicalComparator({
               </div>
 
               {recommendedMachine && (
-                <div className="flex items-start gap-3 rounded-sm border border-[#D4AF37]/35 bg-[#0D0F13] p-3.5 lg:max-w-md">
-                  <Award className="mt-0.5 h-5 w-5 shrink-0 text-[#E5C158]" />
+                <div className="flex items-start gap-3 rounded-sm border border-[#e7bd64]/35 bg-[#120d08] p-3.5 lg:max-w-md">
+                  <Award className="mt-0.5 h-5 w-5 shrink-0 text-[#e7bd64]" />
                   <div className="space-y-1 text-xs">
-                    <div className="font-semibold text-[#E5C158]">
+                    <div className="font-semibold text-[#e7bd64]">
                       الترشيح الهندسي الأنسب: {recommendedMachine.brand} ·{' '}
                       {recommendedMachine.sku}
                     </div>
@@ -374,22 +374,22 @@ export function CncTechnicalComparator({
         )}
 
         {selectedMachines.length === 1 && (
-          <div className="mt-6 rounded-sm border border-white/[0.1] bg-[#13161B] p-5 text-sm text-[#9DA3AE]">
+          <div className="mt-6 rounded-sm border border-[#fff0d7]/[0.1] bg-[#151210] p-5 text-sm text-[#c8c0b4]">
             اختر ماكينة ثانية على الأقل من القائمة أعلاه أو من بطاقات المعرض
             لبدء المقارنة الفنية المباشرة وإظهار الترشيح الهندسي.
           </div>
         )}
 
         {/* Comparison Matrix Table */}
-        <div className="mt-6 overflow-x-auto rounded-sm border border-white/[0.1] bg-[#13161B]">
+        <div className="mt-6 overflow-x-auto rounded-sm border border-[#fff0d7]/[0.1] bg-[#151210]">
           <table className="w-full min-w-[720px] border-collapse text-right">
             <thead>
-              <tr className="border-b border-white/[0.1] bg-[#0D0F13]">
-                <th className="w-56 border-l border-white/[0.08] p-4 align-bottom text-xs font-semibold text-[#9DA3AE]">
+              <tr className="border-b border-[#fff0d7]/[0.1] bg-[#120d08]">
+                <th className="w-56 border-l border-[#fff0d7]/[0.08] p-4 align-bottom text-xs font-semibold text-[#c8c0b4]">
                   <div className="font-mono text-[11px] text-[#6B7280] uppercase">
                     PARAMETERS MATRIX
                   </div>
-                  <div className="mt-1 font-display text-sm font-bold text-[#F2F3F5]">
+                  <div className="mt-1 font-display text-sm font-bold text-[#f5f4f7]">
                     المواصفة الهندسية
                   </div>
                 </th>
@@ -402,32 +402,32 @@ export function CncTechnicalComparator({
                   return (
                     <th
                       key={machine.id}
-                      className={`min-w-[230px] border-l border-white/[0.08] p-4 align-top last:border-l-0 ${
-                        isRecommended ? 'bg-[#D4AF37]/[0.06]' : ''
+                      className={`min-w-[230px] border-l border-[#fff0d7]/[0.08] p-4 align-top last:border-l-0 ${
+                        isRecommended ? 'bg-[#e7bd64]/[0.06]' : ''
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] font-bold tracking-wider text-[#E5C158]">
+                        <span className="font-mono text-[11px] font-bold tracking-wider text-[#e7bd64]">
                           {machine.brand} · {machine.sku}
                         </span>
                         <button
                           type="button"
                           onClick={() => onRemoveMachine(machine.id)}
                           aria-label={`إزالة ${machine.name} من المقارنة`}
-                          className="flex h-6 w-6 items-center justify-center rounded-sm border border-white/[0.1] text-[#6B7280] transition-colors hover:border-rose-500/40 hover:text-rose-300"
+                          className="flex h-6 w-6 items-center justify-center rounded-sm border border-[#fff0d7]/[0.1] text-[#6B7280] transition-colors hover:border-rose-500/40 hover:text-rose-300"
                         >
                           <X className="h-3.5 w-3.5" />
                         </button>
                       </div>
 
                       {isRecommended && (
-                        <div className="mt-2 flex items-center gap-1.5 font-mono text-[11px] font-bold text-[#E5C158]">
+                        <div className="mt-2 flex items-center gap-1.5 font-mono text-[11px] font-bold text-[#e7bd64]">
                           <Award className="h-3.5 w-3.5" />
                           <span>الأنسب لهدف الشراء المحدد</span>
                         </div>
                       )}
 
-                      <div className="mt-3 flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-sm border border-white/[0.08] bg-[#090A0C] p-1.5">
+                      <div className="mt-3 flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-sm border border-[#fff0d7]/[0.08] bg-[#0e0904] p-1.5">
                         <img
                           src={machine.image}
                           alt={machine.name}
@@ -436,7 +436,7 @@ export function CncTechnicalComparator({
                         />
                       </div>
 
-                      <div className="mt-3 font-display text-sm font-bold leading-snug text-[#F2F3F5]">
+                      <div className="mt-3 font-display text-sm font-bold leading-snug text-[#f5f4f7]">
                         {machine.name}
                       </div>
 
@@ -459,10 +459,10 @@ export function CncTechnicalComparator({
 
             <tbody>
               {/* Section 1: Visual Engineering Performance Bars */}
-              <tr className="border-b border-white/[0.08] bg-[#0F1217]">
+              <tr className="border-b border-[#fff0d7]/[0.08] bg-[#0F1217]">
                 <td
                   colSpan={selectedMachines.length + 1}
-                  className="px-4 py-2.5 font-mono text-[11px] font-semibold tracking-wider text-[#E5C158] uppercase"
+                  className="px-4 py-2.5 font-mono text-[11px] font-semibold tracking-wider text-[#e7bd64] uppercase"
                 >
                   مؤشرات الأداء الهندسي المقارنة (من 100)
                 </td>
@@ -478,9 +478,9 @@ export function CncTechnicalComparator({
                 return (
                   <tr
                     key={metric.key}
-                    className="border-b border-white/[0.06] text-xs"
+                    className="border-b border-[#fff0d7]/[0.06] text-xs"
                   >
-                    <td className="border-l border-white/[0.08] bg-[#101318] px-4 py-3.5 font-medium text-[#C4C9D4]">
+                    <td className="border-l border-[#fff0d7]/[0.08] bg-[#151210] px-4 py-3.5 font-medium text-[#C4C9D4]">
                       {metric.label}
                     </td>
                     {selectedMachines.map((machine) => {
@@ -495,22 +495,22 @@ export function CncTechnicalComparator({
                       return (
                         <td
                           key={machine.id}
-                          className={`border-l border-white/[0.08] px-4 py-3.5 last:border-l-0 ${
-                            isRecommended ? 'bg-[#D4AF37]/[0.04]' : ''
+                          className={`border-l border-[#fff0d7]/[0.08] px-4 py-3.5 last:border-l-0 ${
+                            isRecommended ? 'bg-[#e7bd64]/[0.04]' : ''
                           }`}
                         >
                           <div className="mb-1.5 flex items-center justify-between font-mono text-xs tabular-nums">
                             <span
                               className={
                                 isLeader
-                                  ? 'font-bold text-[#E5C158]'
-                                  : 'text-[#F2F3F5]'
+                                  ? 'font-bold text-[#e7bd64]'
+                                  : 'text-[#f5f4f7]'
                               }
                             >
                               {val} / 100
                             </span>
                             {isLeader && (
-                              <span className="text-[10px] text-[#E5C158]">
+                              <span className="text-[10px] text-[#e7bd64]">
                                 الأعلى
                               </span>
                             )}
@@ -518,7 +518,7 @@ export function CncTechnicalComparator({
                           <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
                             <div
                               className={`h-full transition-all duration-300 ${
-                                isLeader ? 'bg-[#E5C158]' : 'bg-[#6B7280]'
+                                isLeader ? 'bg-[#e7bd64]' : 'bg-[#6B7280]'
                               }`}
                               style={{ width: `${val}%` }}
                             />
@@ -531,10 +531,10 @@ export function CncTechnicalComparator({
               })}
 
               {/* Section 2: Detailed Technical Specs */}
-              <tr className="border-b border-white/[0.08] bg-[#0F1217]">
+              <tr className="border-b border-[#fff0d7]/[0.08] bg-[#0F1217]">
                 <td
                   colSpan={selectedMachines.length + 1}
-                  className="px-4 py-2.5 font-mono text-[11px] font-semibold tracking-wider text-[#E5C158] uppercase"
+                  className="px-4 py-2.5 font-mono text-[11px] font-semibold tracking-wider text-[#e7bd64] uppercase"
                 >
                   المواصفات الفنية التفصيلية وتطبيقات التشغيل
                 </td>
@@ -543,9 +543,9 @@ export function CncTechnicalComparator({
               {visibleSpecRows.map((row) => (
                 <tr
                   key={row.id}
-                  className="border-b border-white/[0.06] text-xs transition-colors hover:bg-white/[0.015]"
+                  className="border-b border-[#fff0d7]/[0.06] text-xs transition-colors hover:bg-white/[0.015]"
                 >
-                  <td className="border-l border-white/[0.08] bg-[#101318] px-4 py-3.5 align-top font-medium text-[#9DA3AE]">
+                  <td className="border-l border-[#fff0d7]/[0.08] bg-[#151210] px-4 py-3.5 align-top font-medium text-[#c8c0b4]">
                     {row.label}
                   </td>
                   {selectedMachines.map((machine) => {
@@ -555,11 +555,11 @@ export function CncTechnicalComparator({
                     return (
                       <td
                         key={machine.id}
-                        className={`border-l border-white/[0.08] px-4 py-3.5 align-top leading-relaxed text-[#F2F3F5] last:border-l-0 ${
-                          isRecommended ? 'bg-[#D4AF37]/[0.04]' : ''
+                        className={`border-l border-[#fff0d7]/[0.08] px-4 py-3.5 align-top leading-relaxed text-[#f5f4f7] last:border-l-0 ${
+                          isRecommended ? 'bg-[#e7bd64]/[0.04]' : ''
                         } ${
                           row.id === 'keyAdvantage'
-                            ? 'font-semibold text-[#E5C158]'
+                            ? 'font-semibold text-[#e7bd64]'
                             : ''
                         }`}
                       >
@@ -574,8 +574,8 @@ export function CncTechnicalComparator({
         </div>
 
         {/* Footer CTA Bar inside Comparator */}
-        <div className="mt-5 flex flex-col justify-between gap-4 rounded-sm border border-white/[0.08] bg-[#13161B] p-4 sm:flex-row sm:items-center">
-          <p className="text-xs leading-relaxed text-[#9DA3AE]">
+        <div className="mt-5 flex flex-col justify-between gap-4 rounded-sm border border-[#fff0d7]/[0.08] bg-[#151210] p-4 sm:flex-row sm:items-center">
+          <p className="text-xs leading-relaxed text-[#c8c0b4]">
             ملاحظة فنية: تُؤكّد التفاصيل الدقيقة لنوع الكنترول وسرعة السبندل
             والإضافات الملحقة في العرض الفني والمالي الرسمي حسب المتاح بالمخزن.
           </p>

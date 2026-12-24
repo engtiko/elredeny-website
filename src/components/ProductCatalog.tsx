@@ -72,19 +72,19 @@ export function ProductCatalog({
   return (
     <section
       id="catalog"
-      className="scroll-mt-20 border-b border-white/[0.08] bg-[#0D0F13] py-14 lg:py-18"
+      className="scroll-mt-20 border-b border-[#fff0d7]/[0.08] bg-[#120d08] py-14 lg:py-18"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         {/* Section Header + Search */}
         <div className="mb-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="space-y-2">
-            <div className="font-mono text-xs tracking-widest text-[#E5C158] uppercase">
+            <div className="font-mono text-xs tracking-widest text-[#e7bd64] uppercase">
               OFFICIAL PRODUCT CATALOG · REAL EXTRACTED PHOTOS
             </div>
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#F2F3F5] sm:text-4xl">
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#f5f4f7] sm:text-4xl">
               كتالوج الأصناف والمنتجات المتوفرة
             </h2>
-            <p className="max-w-2xl text-sm text-[#9DA3AE]">
+            <p className="max-w-2xl text-sm text-[#c8c0b4]">
               اضغط على أي صورة منتج لتكبيرها ومراجعة كافة المقاسات والتفاصيل
               المذكورة في الكتالوج، ثم أضف الكميات المطلوبة لسلة التسعير.
             </p>
@@ -98,14 +98,14 @@ export function ProductCatalog({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="ابحث بالكود (APMT, IQK, YCM, Insize...)"
-                className="w-full rounded-sm border border-white/[0.12] bg-[#13161B] py-2.5 pr-10 pl-4 text-sm text-[#F2F3F5] placeholder-[#6B7280] focus:border-[#D4AF37] focus:outline-none"
+                className="w-full rounded-sm border border-[#fff0d7]/[0.12] bg-[#151210] py-2.5 pr-10 pl-4 text-sm text-[#f5f4f7] placeholder-[#6B7280] focus:border-[#e7bd64] focus:outline-none"
               />
             </div>
             <a
               href={COMPANY_INFO.catalogPdfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-sm border border-[#D4AF37]/40 bg-[#13161B] px-4 py-2.5 text-xs font-semibold text-[#E5C158] transition-colors hover:border-[#D4AF37] hover:bg-[#D4AF37]/10"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-sm border border-[#e7bd64]/40 bg-[#151210] px-4 py-2.5 text-xs font-semibold text-[#e7bd64] transition-colors hover:border-[#e7bd64] hover:bg-[#e7bd64]/10"
             >
               <Download className="h-3.5 w-3.5" />
               <span>تحميل PDF</span>
@@ -118,17 +118,17 @@ export function ProductCatalog({
           {QUICK_RFQ_BUNDLES.map((bundle) => (
             <div
               key={bundle.id}
-              className="flex flex-col justify-between gap-4 rounded-sm border border-[#D4AF37]/25 bg-[#13161B] p-4 sm:flex-row sm:items-center"
+              className="flex flex-col justify-between gap-4 rounded-sm border border-[#e7bd64]/25 bg-[#151210] p-4 sm:flex-row sm:items-center"
             >
               <div className="space-y-1">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#E5C158]">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#e7bd64]">
                   <Zap className="h-3.5 w-3.5" />
                   <span>تجميع سريع لطلب عرض السعر</span>
                 </div>
-                <div className="font-display text-sm font-bold text-[#F2F3F5]">
+                <div className="font-display text-sm font-bold text-[#f5f4f7]">
                   {bundle.title}
                 </div>
-                <div className="text-xs text-[#9DA3AE]">{bundle.subtitle}</div>
+                <div className="text-xs text-[#c8c0b4]">{bundle.subtitle}</div>
               </div>
               <button
                 type="button"
@@ -143,7 +143,7 @@ export function ProductCatalog({
         </div>
 
         {/* Interactive Sector Filter Bar */}
-        <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-white/[0.08] pb-5">
+        <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-[#fff0d7]/[0.08] pb-5">
           {FILTER_TABS.map((tab) => {
             const isActive = activeDivision === tab.id;
             return (
@@ -153,8 +153,8 @@ export function ProductCatalog({
                 onClick={() => onDivisionChange(tab.id)}
                 className={`rounded-sm border px-3.5 py-2 text-xs font-semibold transition-colors ${
                   isActive
-                    ? 'border-[#D4AF37] bg-[#D4AF37] text-[#090A0C]'
-                    : 'border-white/[0.08] bg-[#13161B] text-[#9DA3AE] hover:border-white/20 hover:text-[#F2F3F5]'
+                    ? 'border-[#e7bd64] bg-[#e7bd64] text-[#0e0904]'
+                    : 'border-[#fff0d7]/[0.08] bg-[#151210] text-[#c8c0b4] hover:border-white/20 hover:text-[#f5f4f7]'
                 }`}
               >
                 {tab.label}
@@ -168,8 +168,8 @@ export function ProductCatalog({
 
         {/* Product Cards Grid */}
         {filteredProducts.length === 0 ? (
-          <div className="rounded-sm border border-white/[0.08] bg-[#13161B] p-12 text-center">
-            <p className="text-sm text-[#9DA3AE]">
+          <div className="rounded-sm border border-[#fff0d7]/[0.08] bg-[#151210] p-12 text-center">
+            <p className="text-sm text-[#c8c0b4]">
               لا توجد أصناف مطابقة لعبارة البحث الحالية. جرّب البحث برقم الموديل
               أو اختر قطاعاً آخر.
             </p>
@@ -179,7 +179,7 @@ export function ProductCatalog({
                 setSearchQuery('');
                 onDivisionChange('all');
               }}
-              className="mt-4 rounded-sm border border-[#D4AF37]/50 px-4 py-2 text-xs font-semibold text-[#E5C158] hover:bg-[#D4AF37]/10"
+              className="mt-4 rounded-sm border border-[#e7bd64]/50 px-4 py-2 text-xs font-semibold text-[#e7bd64] hover:bg-[#e7bd64]/10"
             >
               عرض جميع الأصناف
             </button>
@@ -190,7 +190,7 @@ export function ProductCatalog({
               return (
                 <article
                   key={product.id}
-                  className="group flex flex-col overflow-hidden rounded-sm border border-white/[0.08] bg-[#13161B] transition-colors hover:border-[#D4AF37]/45"
+                  className="group flex flex-col overflow-hidden rounded-sm border border-[#fff0d7]/[0.08] bg-[#151210] transition-colors hover:border-[#e7bd64]/45"
                 >
                   <button
                     type="button"
@@ -200,7 +200,7 @@ export function ProductCatalog({
                         title: product.name,
                       })
                     }
-                    className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-white/[0.08] bg-[#0B0D11] p-2.5 focus:outline-none"
+                    className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-[#fff0d7]/[0.08] bg-[#120d08] p-2.5 focus:outline-none"
                     aria-label={`تكبير صورة ${product.name}`}
                   >
                     <img
@@ -209,39 +209,39 @@ export function ProductCatalog({
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                     />
-                    <span className="absolute top-3 left-3 flex h-7 w-7 items-center justify-center rounded-sm border border-white/[0.14] bg-[#090A0C]/80 text-[#E5C158] opacity-85 transition-opacity group-hover:opacity-100">
+                    <span className="absolute top-3 left-3 flex h-7 w-7 items-center justify-center rounded-sm border border-[#fff0d7]/[0.14] bg-[#0e0904]/80 text-[#e7bd64] opacity-85 transition-opacity group-hover:opacity-100">
                       <Maximize2 className="h-3.5 w-3.5" />
                     </span>
                   </button>
 
                   <div className="flex flex-1 flex-col p-5">
                     <div className="mb-2 flex items-center justify-between gap-2 text-xs">
-                      <span className="font-mono font-bold tracking-wider text-[#E5C158]">
+                      <span className="font-mono font-bold tracking-wider text-[#e7bd64]">
                         {product.brand} · {product.sku}
                       </span>
-                      <span className="text-[#9DA3AE]">
+                      <span className="text-[#c8c0b4]">
                         {product.categoryLabel}
                       </span>
                     </div>
 
-                    <h3 className="font-display text-base font-bold leading-snug text-[#F2F3F5]">
+                    <h3 className="font-display text-base font-bold leading-snug text-[#f5f4f7]">
                       {product.name}
                     </h3>
                     <div className="mt-0.5 font-mono text-[11px] text-[#6B7280]">
                       {product.englishName}
                     </div>
 
-                    <p className="mt-2.5 text-xs leading-relaxed text-[#9DA3AE]">
+                    <p className="mt-2.5 text-xs leading-relaxed text-[#c8c0b4]">
                       {product.description}
                     </p>
 
-                    <dl className="mt-4 grid grid-cols-3 gap-2 border-y border-white/[0.06] py-3 text-xs">
+                    <dl className="mt-4 grid grid-cols-3 gap-2 border-y border-[#fff0d7]/[0.06] py-3 text-xs">
                       {product.specs.map((spec) => (
                         <div key={spec.label}>
                           <dt className="text-[10px] text-[#6B7280]">
                             {spec.label}
                           </dt>
-                          <dd className="mt-0.5 font-mono text-[11px] font-medium text-[#F2F3F5]">
+                          <dd className="mt-0.5 font-mono text-[11px] font-medium text-[#f5f4f7]">
                             {spec.value}
                           </dd>
                         </div>
@@ -249,9 +249,9 @@ export function ProductCatalog({
                     </dl>
 
                     <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3 sm:pt-4">
-                      <div className="text-[11px] text-[#9DA3AE] sm:text-xs">
+                      <div className="text-[11px] text-[#c8c0b4] sm:text-xs">
                         {t('الوحدة:', 'Unit:')}{' '}
-                        <span className="font-medium text-[#F2F3F5]">
+                        <span className="font-medium text-[#f5f4f7]">
                           {product.unit}
                         </span>
                       </div>

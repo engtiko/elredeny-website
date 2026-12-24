@@ -106,19 +106,19 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
   };
 
   return (
-    <div className="bg-[#090A0C]">
+    <div className="bg-[#0e0904]">
       {/* Showroom Page Header */}
-      <section className="border-b border-white/[0.08] bg-[#0D0F13] py-12 lg:py-16 industrial-grid-bg">
+      <section className="border-b border-[#fff0d7]/[0.08] bg-[#120d08] py-12 lg:py-16 industrial-grid-bg">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl space-y-3">
-              <div className="font-mono text-xs tracking-widest text-[#E5C158] uppercase">
+              <div className="font-mono text-xs tracking-widest text-[#e7bd64] uppercase">
                 EL REDENY CNC SHOWROOM · TECHNICAL COMPARISON
               </div>
-              <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#F2F3F5] sm:text-4xl lg:text-5xl">
+              <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#f5f4f7] sm:text-4xl lg:text-5xl">
                 معرض ماكينات وتجهيزات CNC
               </h1>
-              <p className="text-sm leading-relaxed text-[#9DA3AE] sm:text-base">
+              <p className="text-sm leading-relaxed text-[#c8c0b4] sm:text-base">
                 صور حقيقية من كتالوج شركة الرديني لماكينات التفريز الرأسية
                 والخراطة CNC (YCM · Taikan · Qiao Hong · Ecoca · Mimoto CNC).
                 حدد حتى 4 ماكينات للمقارنة الفنية المتقدمة وتحديد الأنسب لخط
@@ -130,7 +130,7 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
               <button
                 type="button"
                 onClick={scrollToComparator}
-                className="inline-flex items-center gap-2 rounded-sm bg-[#D4AF37] px-5 py-3 text-sm font-bold text-[#090A0C] transition-colors hover:bg-[#E5C158]"
+                className="inline-flex items-center gap-2 rounded-sm bg-[#e7bd64] px-5 py-3 text-sm font-bold text-[#0e0904] transition-colors hover:bg-[#e7bd64]"
               >
                 <GitCompareArrows className="h-4 w-4" />
                 <span>المقارنة الفنية المتقدمة ({compareIds.length})</span>
@@ -139,7 +139,7 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('about')}
-                className="inline-flex items-center gap-2 rounded-sm border border-white/[0.15] bg-[#13161B] px-4 py-3 text-sm font-semibold text-[#F2F3F5] transition-colors hover:border-[#D4AF37]/60 hover:text-[#E5C158]"
+                className="inline-flex items-center gap-2 rounded-sm border border-[#fff0d7]/[0.15] bg-[#151210] px-4 py-3 text-sm font-semibold text-[#f5f4f7] transition-colors hover:border-[#e7bd64]/60 hover:text-[#e7bd64]"
               >
                 <span>طلب عرض سعر</span>
                 <ArrowLeft className="h-4 w-4" />
@@ -149,16 +149,16 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
                 href={COMPANY_INFO.catalogPdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-sm border border-white/[0.12] bg-[#13161B] px-4 py-3 text-sm font-semibold text-[#F2F3F5] transition-colors hover:border-[#D4AF37]/50 hover:text-[#E5C158]"
+                className="inline-flex items-center gap-2 rounded-sm border border-[#fff0d7]/[0.12] bg-[#151210] px-4 py-3 text-sm font-semibold text-[#f5f4f7] transition-colors hover:border-[#e7bd64]/50 hover:text-[#e7bd64]"
               >
-                <Download className="h-4 w-4 text-[#D4AF37]" />
+                <Download className="h-4 w-4 text-[#e7bd64]" />
                 <span>الكتالوج PDF</span>
               </a>
             </div>
           </div>
 
           {/* Filter Tabs + Quick Technical Comparison Presets */}
-          <div className="mt-8 space-y-4 border-t border-white/[0.08] pt-6">
+          <div className="mt-8 space-y-4 border-t border-[#fff0d7]/[0.08] pt-6">
             <div className="flex flex-wrap items-center gap-2">
               {CNC_FILTERS.map((tab) => {
                 const active = filter === tab.id;
@@ -169,8 +169,8 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
                     onClick={() => setFilter(tab.id)}
                     className={`rounded-sm border px-4 py-2 text-xs font-semibold transition-colors ${
                       active
-                        ? 'border-[#D4AF37] bg-[#D4AF37] text-[#090A0C]'
-                        : 'border-white/[0.08] bg-[#13161B] text-[#9DA3AE] hover:border-white/20 hover:text-[#F2F3F5]'
+                        ? 'border-[#e7bd64] bg-[#e7bd64] text-[#0e0904]'
+                        : 'border-[#fff0d7]/[0.08] bg-[#151210] text-[#c8c0b4] hover:border-white/20 hover:text-[#f5f4f7]'
                     }`}
                   >
                     {tab.label}
@@ -180,7 +180,7 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
             </div>
 
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-medium text-[#9DA3AE]">
+              <span className="font-medium text-[#c8c0b4]">
                 مقارنات جاهزة سريعة:
               </span>
               {COMPARISON_PRESETS.map((preset) => (
@@ -188,7 +188,7 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
                   key={preset.id}
                   type="button"
                   onClick={() => handleApplyPreset(preset.machineIds)}
-                  className="inline-flex items-center gap-1.5 rounded-sm border border-[#D4AF37]/30 bg-[#13161B] px-3 py-1.5 text-xs font-medium text-[#E5C158] transition-colors hover:border-[#D4AF37] hover:bg-[#D4AF37]/10"
+                  className="inline-flex items-center gap-1.5 rounded-sm border border-[#e7bd64]/30 bg-[#151210] px-3 py-1.5 text-xs font-medium text-[#e7bd64] transition-colors hover:border-[#e7bd64] hover:bg-[#e7bd64]/10"
                 >
                   <GitCompareArrows className="h-3.5 w-3.5" />
                   <span>{preset.label}</span>
@@ -207,7 +207,7 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
       </section>
 
       {/* Showroom Grid */}
-      <section className="border-b border-white/[0.08] py-12 lg:py-16">
+      <section className="border-b border-[#fff0d7]/[0.08] py-12 lg:py-16">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {cncItems.map((machine) => {
@@ -217,10 +217,10 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
               return (
                 <article
                   key={machine.id}
-                  className={`group flex flex-col overflow-hidden rounded-sm border bg-[#13161B] transition-colors ${
+                  className={`group flex flex-col overflow-hidden rounded-sm border bg-[#151210] transition-colors ${
                     isCompared
-                      ? 'border-[#D4AF37]/70'
-                      : 'border-white/[0.08] hover:border-[#D4AF37]/50'
+                      ? 'border-[#e7bd64]/70'
+                      : 'border-[#fff0d7]/[0.08] hover:border-[#e7bd64]/50'
                   }`}
                 >
                   <button
@@ -231,7 +231,7 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
                         title: machine.name,
                       })
                     }
-                    className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-white/[0.08] bg-[#0B0D11] p-2.5 focus:outline-none"
+                    className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-[#fff0d7]/[0.08] bg-[#120d08] p-2.5 focus:outline-none"
                     aria-label={`تكبير صورة ${machine.name}`}
                   >
                     <img
@@ -240,39 +240,39 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                     />
-                    <span className="absolute top-3 left-3 flex h-8 w-8 items-center justify-center rounded-sm border border-white/[0.14] bg-[#090A0C]/80 text-[#E5C158] opacity-85 transition-opacity group-hover:opacity-100">
+                    <span className="absolute top-3 left-3 flex h-8 w-8 items-center justify-center rounded-sm border border-[#fff0d7]/[0.14] bg-[#0e0904]/80 text-[#e7bd64] opacity-85 transition-opacity group-hover:opacity-100">
                       <Maximize2 className="h-3.5 w-3.5" />
                     </span>
                   </button>
 
                   <div className="flex flex-1 flex-col p-6">
                     <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="font-mono font-bold tracking-wider text-[#E5C158]">
+                      <span className="font-mono font-bold tracking-wider text-[#e7bd64]">
                         {machine.brand} · {machine.sku}
                       </span>
-                      <span className="text-[#9DA3AE]">
+                      <span className="text-[#c8c0b4]">
                         {machine.categoryLabel}
                       </span>
                     </div>
 
-                    <h2 className="mt-2 font-display text-lg font-bold leading-snug text-[#F2F3F5]">
+                    <h2 className="mt-2 font-display text-lg font-bold leading-snug text-[#f5f4f7]">
                       {machine.name}
                     </h2>
                     <div className="mt-1 font-mono text-[11px] text-[#6B7280]">
                       {machine.englishName}
                     </div>
 
-                    <p className="mt-3 text-sm leading-relaxed text-[#9DA3AE]">
+                    <p className="mt-3 text-sm leading-relaxed text-[#c8c0b4]">
                       {machine.description}
                     </p>
 
-                    <dl className="mt-5 grid grid-cols-3 gap-2 border-y border-white/[0.06] py-3.5 text-xs">
+                    <dl className="mt-5 grid grid-cols-3 gap-2 border-y border-[#fff0d7]/[0.06] py-3.5 text-xs">
                       {machine.specs.map((spec) => (
                         <div key={spec.label}>
                           <dt className="text-[11px] text-[#6B7280]">
                             {spec.label}
                           </dt>
-                          <dd className="mt-0.5 font-mono text-[11px] font-semibold text-[#F2F3F5]">
+                          <dd className="mt-0.5 font-mono text-[11px] font-semibold text-[#f5f4f7]">
                             {spec.value}
                           </dd>
                         </div>
@@ -287,8 +287,8 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
                             onClick={() => handleToggleCompare(machine.id)}
                             className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-sm border px-3 py-2 text-xs font-semibold transition-colors ${
                               isCompared
-                                ? 'border-[#D4AF37] bg-[#D4AF37]/15 text-[#E5C158]'
-                                : 'border-white/[0.12] bg-[#0D0F13] text-[#C4C9D4] hover:border-[#D4AF37]/50 hover:text-[#E5C158]'
+                                ? 'border-[#e7bd64] bg-[#e7bd64]/15 text-[#e7bd64]'
+                                : 'border-[#fff0d7]/[0.12] bg-[#120d08] text-[#C4C9D4] hover:border-[#e7bd64]/50 hover:text-[#e7bd64]'
                             }`}
                           >
                             {isCompared ? (
@@ -308,7 +308,7 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
                             <button
                               type="button"
                               onClick={scrollToComparator}
-                              className="shrink-0 rounded-sm border border-[#D4AF37]/40 bg-[#0D0F13] px-3 py-2 text-xs font-semibold text-[#E5C158] hover:border-[#D4AF37]"
+                              className="shrink-0 rounded-sm border border-[#e7bd64]/40 bg-[#120d08] px-3 py-2 text-xs font-semibold text-[#e7bd64] hover:border-[#e7bd64]"
                             >
                               عرض الجدول
                             </button>
@@ -317,9 +317,9 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
                       )}
 
                       <div className="flex items-center justify-between gap-3">
-                        <span className="text-xs text-[#9DA3AE]">
+                        <span className="text-xs text-[#c8c0b4]">
                           الوحدة:{' '}
-                          <span className="font-medium text-[#F2F3F5]">
+                          <span className="font-medium text-[#f5f4f7]">
                             {machine.unit}
                           </span>
                         </span>
@@ -358,15 +358,15 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
       {/* Direct Engineering Consultation Banner */}
       <section className="py-12">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 rounded-sm border border-[#D4AF37]/30 bg-[#13161B] p-6 sm:p-8 lg:flex-row lg:items-center">
+          <div className="flex flex-col justify-between gap-6 rounded-sm border border-[#e7bd64]/30 bg-[#151210] p-6 sm:p-8 lg:flex-row lg:items-center">
             <div className="space-y-2">
-              <div className="font-mono text-xs tracking-wider text-[#E5C158] uppercase">
+              <div className="font-mono text-xs tracking-wider text-[#e7bd64] uppercase">
                 TECHNICAL MACHINE CONSULTATION
               </div>
-              <h3 className="font-display text-xl font-bold text-[#F2F3F5] sm:text-2xl">
+              <h3 className="font-display text-xl font-bold text-[#f5f4f7] sm:text-2xl">
                 هل تحتاج ترشيحاً هندسياً لماكينة CNC تناسب خط إنتاجك؟
               </h3>
-              <p className="max-w-2xl text-sm text-[#9DA3AE]">
+              <p className="max-w-2xl text-sm text-[#c8c0b4]">
                 تواصل مباشرة مع مهندسي مبيعات الماكينات في شركة الرديني لتحديد
                 المشوار المناسب ونوع الكنترول وتجهيزات التثبيت والعدد الملحقة.
               </p>
@@ -375,18 +375,18 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href={`tel:${COMPANY_INFO.phones[1].international}`}
-                className="inline-flex items-center gap-2 rounded-sm border border-white/[0.12] bg-[#090A0C] px-4 py-2.5 font-mono text-xs font-semibold text-[#F2F3F5] transition-colors hover:border-[#D4AF37]/50 hover:text-[#E5C158]"
+                className="inline-flex items-center gap-2 rounded-sm border border-[#fff0d7]/[0.12] bg-[#0e0904] px-4 py-2.5 font-mono text-xs font-semibold text-[#f5f4f7] transition-colors hover:border-[#e7bd64]/50 hover:text-[#e7bd64]"
                 dir="ltr"
               >
-                <Phone className="h-3.5 w-3.5 text-[#D4AF37]" />
+                <Phone className="h-3.5 w-3.5 text-[#e7bd64]" />
                 <span>{COMPANY_INFO.phones[1].display}</span>
               </a>
               <a
                 href={`mailto:${COMPANY_INFO.email}?subject=استفسار عن ماكينات CNC - شركة الرديني`}
-                className="inline-flex items-center gap-2 rounded-sm border border-white/[0.12] bg-[#090A0C] px-4 py-2.5 font-mono text-xs font-semibold text-[#E5C158] transition-colors hover:border-[#D4AF37]/50"
+                className="inline-flex items-center gap-2 rounded-sm border border-[#fff0d7]/[0.12] bg-[#0e0904] px-4 py-2.5 font-mono text-xs font-semibold text-[#e7bd64] transition-colors hover:border-[#e7bd64]/50"
                 dir="ltr"
               >
-                <Mail className="h-3.5 w-3.5 text-[#D4AF37]" />
+                <Mail className="h-3.5 w-3.5 text-[#e7bd64]" />
                 <span>{COMPANY_INFO.email}</span>
               </a>
             </div>

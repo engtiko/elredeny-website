@@ -28,24 +28,24 @@ export function ImageLightbox({ src, title, onClose }: ImageLightboxProps) {
       onClick={onClose}
     >
       <div
-        className="relative max-h-[92vh] w-full max-w-4xl overflow-hidden rounded-sm border border-[#D4AF37]/40 bg-[#0D0F13] shadow-2xl"
+        className="relative max-h-[92vh] w-full max-w-4xl overflow-hidden rounded-sm border border-[#e7bd64]/40 bg-[#120d08] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-4 border-b border-white/[0.08] px-5 py-3.5">
-          <div className="font-display text-sm font-bold text-[#F2F3F5]">
+        <div className="flex items-center justify-between gap-4 border-b border-[#fff0d7]/[0.08] px-5 py-3.5">
+          <div className="font-display text-sm font-bold text-[#f5f4f7]">
             {title}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="إغلاق العرض المكبر"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-white/[0.12] text-[#9DA3AE] transition-colors hover:border-[#D4AF37] hover:text-[#F2F3F5]"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-[#fff0d7]/[0.12] text-[#c8c0b4] transition-colors hover:border-[#e7bd64] hover:text-[#f5f4f7]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="flex max-h-[calc(92vh-58px)] items-center justify-center bg-[#090A0C] p-4">
+        <div className="flex max-h-[calc(92vh-58px)] items-center justify-center bg-[#0e0904] p-4">
           <img
             src={src}
             alt={title}

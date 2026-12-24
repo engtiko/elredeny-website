@@ -63,7 +63,7 @@ export default function App() {
   const ArrowIcon = isEn ? ArrowRight : ArrowLeft;
 
   return (
-    <div className="min-h-screen bg-[#090A0C] text-[#F2F3F5]">
+    <div className="min-h-screen bg-[#0e0904] text-[#f5f4f7]">
       <TopBar activePage={activePage} onNavigate={navigate} />
 
       <main>
@@ -75,20 +75,20 @@ export default function App() {
             <ClientsSection />
 
             {/* Manufacturing & About Teaser Section */}
-            <section className="border-b border-white/[0.08] bg-[#0D0F13] py-12 sm:py-16">
+            <section className="border-b border-[#fff0d7]/[0.08] bg-[#120d08] py-12 sm:py-16">
               <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
                   <div className="space-y-4 lg:col-span-6">
-                    <div className="font-mono text-xs tracking-widest text-[#E5C158] uppercase">
+                    <div className="font-mono text-xs tracking-widest text-[#e7bd64] uppercase">
                       MANUFACTURING DEPARTMENT · EL REDENY COMPANY
                     </div>
-                    <h2 className="font-display text-2xl font-extrabold text-[#F2F3F5] sm:text-3xl">
+                    <h2 className="font-display text-2xl font-extrabold text-[#f5f4f7] sm:text-3xl">
                       {t(
                         'قسم التصنيع الدقيق بالـ CNC حسب المواصفة',
                         'Custom CNC Machining Department'
                       )}
                     </h2>
-                    <p className="text-sm leading-relaxed text-[#9DA3AE] sm:text-base">
+                    <p className="text-sm leading-relaxed text-[#c8c0b4] sm:text-base">
                       {t(
                         'نصنّع كافة قطع الغيار الهندسية بأقطار تبدأ من 0.0004" وحتى 1.25" من أصعب السبائك الصناعية، مع توريد نحاس البريليوم للاسطمبات وأحجار الألماظ لتجليخ الكربيد.',
                         'We machine precision spare parts from 0.0004" to 1.25" across industrial alloys, plus beryllium copper for molds and diamond wheels for carbide grinding.'
@@ -98,7 +98,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => navigate('about')}
-                        className="inline-flex items-center gap-2 rounded-sm border border-white/[0.15] bg-[#13161B] px-5 py-2.5 text-xs font-bold text-[#F2F3F5] transition-colors hover:border-[#D4AF37]/60 hover:text-[#E5C158]"
+                        className="inline-flex items-center gap-2 rounded-sm border border-[#fff0d7]/[0.15] bg-[#151210] px-5 py-2.5 text-xs font-bold text-[#f5f4f7] transition-colors hover:border-[#e7bd64]/60 hover:text-[#e7bd64]"
                       >
                         <span>{t('اعرف المزيد وتواصل معنا', 'About & Contact')}</span>
                         <ArrowIcon className="h-3.5 w-3.5" />
@@ -119,15 +119,15 @@ export default function App() {
                     {MANUFACTURING_MATERIALS.map((mat) => (
                       <div
                         key={mat.name}
-                        className="rounded-sm border border-white/[0.08] bg-[#13161B] p-3"
+                        className="rounded-sm border border-[#fff0d7]/[0.08] bg-[#151210] p-3"
                       >
                         <div
-                          className="font-mono text-xs font-semibold text-[#E5C158]"
+                          className="font-mono text-xs font-semibold text-[#e7bd64]"
                           dir="ltr"
                         >
                           {mat.name}
                         </div>
-                        <div className="mt-1 text-xs text-[#9DA3AE]">
+                        <div className="mt-1 text-xs text-[#c8c0b4]">
                           {mat.arabic}
                         </div>
                       </div>
@@ -138,17 +138,17 @@ export default function App() {
             </section>
 
             {/* Quick Direct B2B Contact Strip */}
-            <section className="bg-[#090A0C] py-10 sm:py-14">
+            <section className="bg-[#0e0904] py-10 sm:py-14">
               <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-                <div className="flex flex-col justify-between gap-6 rounded-sm border border-[#D4AF37]/30 bg-[#13161B] p-5 sm:p-8 lg:flex-row lg:items-center">
+                <div className="flex flex-col justify-between gap-6 rounded-sm border border-[#e7bd64]/30 bg-[#151210] p-5 sm:p-8 lg:flex-row lg:items-center">
                   <div className="space-y-2">
-                    <div className="font-mono text-xs tracking-widest text-[#E5C158] uppercase">
+                    <div className="font-mono text-xs tracking-widest text-[#e7bd64] uppercase">
                       DIRECT B2B QUOTATION DESK
                     </div>
-                    <h2 className="font-display text-xl font-extrabold text-[#F2F3F5] sm:text-2xl">
+                    <h2 className="font-display text-xl font-extrabold text-[#f5f4f7] sm:text-2xl">
                       {t('جاهز لتسعير احتياجات مصنعك؟', 'Ready to quote your factory order?')}
                     </h2>
-                    <p className="max-w-xl text-sm text-[#9DA3AE]">
+                    <p className="max-w-xl text-sm text-[#c8c0b4]">
                       {t(
                         'تواصل مباشرة مع فريق المبيعات عبر واتساب أو البريد الرسمي أو الهاتف للحصول على عرض سعر سريع.',
                         'Reach our sales desk directly on WhatsApp, email, or phone for a fast quotation.'
@@ -168,7 +168,7 @@ export default function App() {
                     </a>
                     <a
                       href={`mailto:${COMPANY_INFO.email}`}
-                      className="inline-flex items-center gap-2 rounded-sm border border-white/[0.12] bg-[#090A0C] px-4 py-2.5 font-mono text-xs font-semibold text-[#E5C158] transition-colors hover:border-[#D4AF37]/60"
+                      className="inline-flex items-center gap-2 rounded-sm border border-[#fff0d7]/[0.12] bg-[#0e0904] px-4 py-2.5 font-mono text-xs font-semibold text-[#e7bd64] transition-colors hover:border-[#e7bd64]/60"
                       dir="ltr"
                     >
                       <Mail className="h-4 w-4" />
@@ -176,10 +176,10 @@ export default function App() {
                     </a>
                     <a
                       href={`tel:${COMPANY_INFO.phones[0].international}`}
-                      className="inline-flex items-center gap-2 rounded-sm border border-white/[0.12] bg-[#090A0C] px-4 py-2.5 font-mono text-xs font-semibold text-[#F2F3F5] transition-colors hover:border-[#D4AF37]/60"
+                      className="inline-flex items-center gap-2 rounded-sm border border-[#fff0d7]/[0.12] bg-[#0e0904] px-4 py-2.5 font-mono text-xs font-semibold text-[#f5f4f7] transition-colors hover:border-[#e7bd64]/60"
                       dir="ltr"
                     >
-                      <Phone className="h-4 w-4 text-[#D4AF37]" />
+                      <Phone className="h-4 w-4 text-[#e7bd64]" />
                       <span>{COMPANY_INFO.phones[0].display}</span>
                     </a>
                   </div>
