@@ -101,19 +101,21 @@ export function InteractiveHero({ onNavigate }: InteractiveHeroProps) {
   });
 
   // Phase 1: Initial hero text rises slightly & fades out as the golden rays sweep
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.28, 0.42], [1, 0.45, 0]);
-  const heroY = useTransform(scrollYProgress, [0, 0.42], [0, -64]);
-  const heroPointer = useTransform(scrollYProgress, (v) => (v > 0.34 ? 'none' : 'auto'));
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.24, 0.36], [1, 0.4, 0]);
+  const heroY = useTransform(scrollYProgress, [0, 0.36], [0, -56]);
+  const heroPointer = useTransform(scrollYProgress, (v) => (v > 0.32 ? 'none' : 'auto'));
+  const heroVis = useTransform(scrollYProgress, (v) => (v > 0.37 ? 'hidden' : 'visible'));
 
   // Subtle ambient background image fades gracefully on scroll so strands dominate
   const bgOpacity = useTransform(scrollYProgress, [0, 0.5], [isLight ? 0.14 : 0.2, 0.04]);
 
   // Phase 2: Ambrel-style 3D perspective showcase card rises flat at the end of scroll
-  const cardOpacity = useTransform(scrollYProgress, [0.3, 0.55, 1], [0, 1, 1]);
-  const cardY = useTransform(scrollYProgress, [0.3, 0.68, 1], [110, 0, 0]);
-  const cardRotateX = useTransform(scrollYProgress, [0.3, 0.72, 1], [28, 0, 0]);
-  const cardScale = useTransform(scrollYProgress, [0.3, 0.72, 1], [0.9, 1, 1]);
-  const cardPointer = useTransform(scrollYProgress, (v) => (v < 0.38 ? 'none' : 'auto'));
+  const cardOpacity = useTransform(scrollYProgress, [0.36, 0.62, 1], [0, 1, 1]);
+  const cardY = useTransform(scrollYProgress, [0.36, 0.72, 1], [96, 0, 0]);
+  const cardRotateX = useTransform(scrollYProgress, [0.36, 0.74, 1], [26, 0, 0]);
+  const cardScale = useTransform(scrollYProgress, [0.36, 0.74, 1], [0.92, 1, 1]);
+  const cardPointer = useTransform(scrollYProgress, (v) => (v < 0.44 ? 'none' : 'auto'));
+  const cardVis = useTransform(scrollYProgress, (v) => (v < 0.35 ? 'hidden' : 'visible'));
 
   const scrollCueOpacity = useTransform(scrollYProgress, [0, 0.12], [1, 0]);
 
@@ -130,10 +132,10 @@ export function InteractiveHero({ onNavigate }: InteractiveHeroProps) {
   return (
     <section
       ref={trackRef}
-      className="relative h-[260vh] border-b border-[#fff0d7]/[0.08] bg-[#0e0904]"
+      className="relative h-[240vh] overflow-x-clip border-b border-[#fff0d7]/[0.08] bg-[#0e0904]"
     >
-      {/* Sticky Full-Viewport Ambrel Stage */}
-      <div className="sticky top-0 flex h-[100svh] w-full flex-col items-center justify-center overflow-hidden bg-[#0a0703]">
+      {/* Sticky Full-Viewport Ambrel Stage (accounts for sticky header height) */}
+      <div className="sticky top-[64px] flex h-[calc(100svh-64px)] w-full flex-col items-center justify-center overflow-hidden bg-[#0a0703] sm:top-[78px] sm:h-[calc(100svh-78px)]">
         {/* Atmospheric CNC image very faintly blended behind strands */}
         <motion.img
           src={HERO_HEADER_IMAGE}
@@ -161,7 +163,12 @@ export function InteractiveHero({ onNavigate }: InteractiveHeroProps) {
 
         {/* ===== PHASE 1: Open Floating Centered Hero Typography ===== */}
         <motion.div
-          style={{ opacity: heroOpacity, y: heroY, pointerEvents: heroPointer }}
+          style={{
+            opacity: heroOpacity,
+            y: heroY,
+            pointerEvents: heroPointer,
+            visibility: heroVis,
+          }}
           className="relative z-20 mx-auto flex w-full max-w-4xl flex-col items-center px-5 text-center sm:px-8"
         >
           <div className="ambrel-eyebrow mb-5 justify-center">
@@ -259,9 +266,10 @@ export function InteractiveHero({ onNavigate }: InteractiveHeroProps) {
           style={{
             opacity: cardOpacity,
             pointerEvents: cardPointer,
+            visibility: cardVis,
             perspective: 1400,
           }}
-          className="absolute inset-0 z-30 flex items-center justify-center px-3 pt-16 pb-6 sm:px-6 lg:px-8"
+          className="absolute inset-0 z-30 flex items-center justify-center px-3 py-5 sm:px-6 lg:px-8"
         >
           <motion.div
             style={{
@@ -270,10 +278,10 @@ export function InteractiveHero({ onNavigate }: InteractiveHeroProps) {
               scale: cardScale,
               transformOrigin: '50% 0%',
             }}
-            className="w-full max-w-[1180px] overflow-hidden rounded-2xl border border-[#fff0d7]/[0.1] bg-[#151210]/94 shadow-[0_32px_90px_rgba(0,0,0,0.72)] backdrop-blur-xl"
+            className="ambrel-showcase-card w-full max-w-[1160px] overflow-hidden rounded-2xl backdrop-blur-xl"
           >
             {/* Card Centered Title Header */}
-            <div className="border-b border-[#fff0d7]/[0.08] bg-gradient-to-b from-[#1a1510]/85 to-[#151210]/70 px-5 py-6 text-center sm:px-8 sm:py-7">
+            <div className="ambrel-showcase-card-head px-5 py-5 text-center sm:px-8 sm:py-6">
               <div className="ambrel-eyebrow mb-3 justify-center">
                 <span className="ambrel-eyebrow-ring" aria-hidden="true" />
                 <span className="font-mono tracking-[0.18em] text-[#e7bd64]">
@@ -301,7 +309,7 @@ export function InteractiveHero({ onNavigate }: InteractiveHeroProps) {
 
             {/* Interactive Featured CNC Machine Showcase Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              <div className="flex aspect-[16/10] items-center justify-center border-b border-[#fff0d7]/[0.08] bg-[#0a0703] p-4 lg:col-span-5 lg:aspect-auto lg:border-b-0 lg:border-l">
+              <div className="ambrel-showcase-imgbox flex aspect-[16/10] items-center justify-center border-b border-[#fff0d7]/[0.08] p-4 lg:col-span-5 lg:aspect-auto lg:border-b-0 lg:border-l">
                 <motion.img
                   key={activeMachine.image}
                   src={activeMachine.image}
