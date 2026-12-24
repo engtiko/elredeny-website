@@ -374,6 +374,8 @@ html.light .divide-\[\#fff0d7\]\/\[0\.08\] > :not(:last-child) {
 }
 
 html.light .text-\[\#f5f4f7\],
+html.light .text-\[\#f5f4f7\]\/90,
+html.light .text-\[\#f5f4f7\]\/92,
 html.light .text-\[\#F2F3F5\] {
   color: #1a140d !important;
 }
