@@ -1,19 +1,38 @@
+import { usePreferences } from '../context/PreferencesContext';
 import { GLOBAL_BRANDS } from '../data/catalog';
 
-function BrandTrack({ suffix }: { suffix: string }) {
+const SPECIALTY_EN: Record<string, string> = {
+  'مراكز تفريز CNC تايوانية': 'Taiwanese CNC Milling Centers',
+  'فرايز وماكينات CNC ثقيلة': 'Heavy-Duty CNC Mills',
+  'ماكينات تفريز CNC دقيقة': 'Precision CNC Milling',
+  'مخارط CNC عالية الدقة': 'Precision CNC Lathes',
+  'مخارط CNC إنتاجية': 'Production CNC Lathes',
+  'أدوات القياس الدقيقة': 'Precision Metrology Tools',
+  'تجهيزات ومناجل ماكينات CNC': 'CNC Workholding & Vises',
+  'لقم وحوامل الكربيد': 'Carbide Inserts & Holders',
+  'خامات ومعدات التلميع': 'Polishing Tools & Supplies',
+  'عدد القطع والتثبيت': 'Cutting & Clamping Tools',
+  'سلك ومستهلكات EDM': 'EDM Wire & Consumables',
+  'مستلزمات الاسطمبات': 'Mold Accessories',
+};
+
+function BrandTrack({ suffix, isEn }: { suffix: string; isEn: boolean }) {
   return (
     <div className="flex shrink-0 items-center gap-4 pr-4">
       {GLOBAL_BRANDS.map((brand) => (
         <div
           key={`${brand.name}-${suffix}`}
-          className="group flex min-w-[230px] items-center justify-between gap-4 rounded-sm border border-[#fff0d7]/[0.08] bg-[#151210] px-5 py-3.5 transition-colors hover:border-[#e7bd64]/45"
+          className="group flex min-w-[235px] items-center justify-between gap-4 rounded-2xl border border-[#fff0d7]/[0.08] bg-[#151210] px-5 py-3.5 transition-all hover:border-[#e7bd64]/45"
         >
           <div className="text-left">
             <div className="font-mono text-base font-bold tracking-widest text-[#f5f4f7] transition-colors group-hover:text-[#e7bd64]">
               {brand.name}
             </div>
-            <div className="mt-0.5 text-[11px] text-[#c8c0b4]" dir="rtl">
-              {brand.specialty}
+            <div
+              className="mt-0.5 text-[11px] text-[#c8c0b4]"
+              dir={isEn ? 'ltr' : 'rtl'}
+            >
+              {isEn ? SPECIALTY_EN[brand.specialty] ?? brand.specialty : brand.specialty}
             </div>
           </div>
           <span className="shrink-0 font-mono text-[10px] tracking-wider text-[#6B7280] uppercase">
@@ -26,17 +45,19 @@ function BrandTrack({ suffix }: { suffix: string }) {
 }
 
 export function BrandMarquee() {
+  const { isEn, t } = usePreferences();
+
   return (
     <section
-      aria-label="الماركات العالمية المتوفرة لدى شركة الرديني"
-      className="border-b border-[#fff0d7]/[0.08] bg-[#120d08] py-6"
+      aria-label={t('الماركات العالمية المتوفرة لدى شركة الرديني', 'Authorized global brands at El Redeny')}
+      className="border-b border-[#fff0d7]/[0.08] bg-[#120d08] py-7"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#c8c0b4]">
           <span className="font-medium text-[#f5f4f7]">
-            ماركات عالمية معتمدة في كتالوج شركة الرديني
+            {t('ماركات عالمية معتمدة في كتالوج شركة الرديني', 'Authorized Global Brands in Our Catalog')}
           </span>
-          <span className="font-mono uppercase tracking-wider text-[#6B7280]">
+          <span className="font-mono tracking-wider text-[#6B7280] uppercase">
             YCM · TAIKAN · ECOCA · INSIZE · VERTEX · BESDIA · IQK JAPAN
           </span>
         </div>
@@ -53,8 +74,8 @@ export function BrandMarquee() {
         />
 
         <div className="animate-brand-marquee flex items-center">
-          <BrandTrack suffix="a" />
-          <BrandTrack suffix="b" />
+          <BrandTrack suffix="a" isEn={isEn} />
+          <BrandTrack suffix="b" isEn={isEn} />
         </div>
       </div>
     </section>

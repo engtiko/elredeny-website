@@ -309,22 +309,87 @@ html.light .liquid-glass-card {
   height: 44px;
   padding-inline: 1.25rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(22, 146, 80, 0.88), rgba(16, 108, 60, 0.92));
-  color: #ffffff;
-  border: 1px solid rgba(134, 239, 172, 0.35);
+  background: rgba(21, 18, 16, 0.9);
+  color: #f7e6c4;
+  border: 1px solid rgba(231, 189, 100, 0.35);
   font-size: 0.78rem;
   font-weight: 700;
   white-space: nowrap;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    0 8px 24px rgba(16, 120, 68, 0.28);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  transition: transform 0.22s ease, background 0.22s ease;
+  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
 }
 .liquid-glass-btn-wa:hover {
   transform: translateY(-1px);
-  background: linear-gradient(135deg, rgba(26, 164, 90, 0.96), rgba(18, 120, 68, 0.96));
+  border-color: rgba(231, 189, 100, 0.7);
+  background: rgba(34, 28, 22, 0.96);
+}
+html.light .liquid-glass-btn-wa {
+  background: #1a140d;
+  color: #f7e6c4;
+  border-color: rgba(184, 138, 46, 0.45);
+}
+
+/* Unified cohesive Ambrel WhatsApp Pill (replaces harsh green buttons) */
+.ambrel-wa-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  background: rgba(26, 21, 16, 0.92);
+  color: #f7e6c4;
+  border: 1px solid rgba(231, 189, 100, 0.38);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+.ambrel-wa-pill:hover {
+  transform: translateY(-1px);
+  border-color: rgba(231, 189, 100, 0.78);
+  background: rgba(42, 34, 24, 0.98);
+}
+html.light .ambrel-wa-pill {
+  background: #1a140d;
+  color: #f7e6c4;
+  border-color: rgba(184, 138, 46, 0.5);
+}
+html.light .ambrel-wa-pill:hover {
+  background: #2b2116;
+}
+
+/* Compact circular floating WhatsApp FAB (never overlaps footer text) */
+.ambrel-wa-fab {
+  background: rgba(21, 18, 16, 0.92);
+  color: #f7e6c4;
+  border: 1px solid rgba(231, 189, 100, 0.5);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(231, 189, 100, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.ambrel-wa-fab:hover {
+  border-color: rgba(247, 230, 196, 0.85);
+  transform: translateY(-2px);
+}
+html.light .ambrel-wa-fab {
+  background: #1a140d;
+  color: #f7e6c4;
+  border-color: rgba(184, 138, 46, 0.65);
+}
+
+/* Scroll cue contrast in Light & Dark modes */
+.ambrel-scroll-cue {
+  color: rgba(247, 230, 196, 0.82);
+}
+.ambrel-scroll-cue:hover {
+  color: #e7bd64;
+}
+html.light .ambrel-scroll-cue {
+  color: rgba(59, 42, 20, 0.82);
+}
+html.light .ambrel-scroll-cue:hover {
+  color: #1a140d;
 }
 
 /* Ambrel wipe-in intro reveal */

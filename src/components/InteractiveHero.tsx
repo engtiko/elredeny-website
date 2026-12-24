@@ -246,7 +246,7 @@ export function InteractiveHero({ onNavigate }: InteractiveHeroProps) {
           onClick={handleScrollToCard}
           style={{ opacity: scrollCueOpacity }}
           aria-label={t('انتقل للأسفل', 'Scroll down')}
-          className="absolute bottom-7 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1.5 text-[#f7e6c4]/75 transition-colors hover:text-[#e7bd64]"
+          className="ambrel-scroll-cue absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1.5 transition-colors"
         >
           <span className="font-mono text-[10px] tracking-[0.22em] uppercase">
             {t('اسحب للاستكشاف', 'SCROLL')}

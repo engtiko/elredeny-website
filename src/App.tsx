@@ -98,7 +98,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => navigate('about')}
-                        className="inline-flex items-center gap-2 rounded-sm border border-[#fff0d7]/[0.15] bg-[#151210] px-5 py-2.5 text-xs font-bold text-[#f5f4f7] transition-colors hover:border-[#e7bd64]/60 hover:text-[#e7bd64]"
+                        className="ambrel-btn-sec h-10 px-5 text-xs"
                       >
                         <span>{t('اعرف المزيد وتواصل معنا', 'About & Contact')}</span>
                         <ArrowIcon className="h-3.5 w-3.5" />
@@ -107,9 +107,10 @@ export default function App() {
                         href={buildWhatsAppUrl(t('السلام عليكم شركة الرديني، أرغب في تسعير تصنيع قطعة CNC.', 'Hello El Redeny Company, I would like a quote for custom CNC machining.'))}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-sm bg-[#168049] px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#106338]"
+                        className="ambrel-wa-pill h-10 px-5 text-xs"
                       >
-                        <MessageCircle className="h-3.5 w-3.5" />
+                        <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
+                        <MessageCircle className="h-3.5 w-3.5 text-[#e7bd64]" />
                         <span>{t('أرسل رسمك واتساب', 'Send Drawing on WhatsApp')}</span>
                       </a>
                     </div>
@@ -119,7 +120,7 @@ export default function App() {
                     {MANUFACTURING_MATERIALS.map((mat) => (
                       <div
                         key={mat.name}
-                        className="rounded-sm border border-[#fff0d7]/[0.08] bg-[#151210] p-3"
+                        className="rounded-2xl border border-[#fff0d7]/[0.08] bg-[#151210] p-3.5 transition-colors hover:border-[#e7bd64]/35"
                       >
                         <div
                           className="font-mono text-xs font-semibold text-[#e7bd64]"
@@ -128,7 +129,7 @@ export default function App() {
                           {mat.name}
                         </div>
                         <div className="mt-1 text-xs text-[#c8c0b4]">
-                          {mat.arabic}
+                          {isEn ? mat.name : mat.arabic}
                         </div>
                       </div>
                     ))}
@@ -140,15 +141,18 @@ export default function App() {
             {/* Quick Direct B2B Contact Strip */}
             <section className="bg-[#0e0904] py-10 sm:py-14">
               <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-                <div className="flex flex-col justify-between gap-6 rounded-sm border border-[#e7bd64]/30 bg-[#151210] p-5 sm:p-8 lg:flex-row lg:items-center">
-                  <div className="space-y-2">
-                    <div className="font-mono text-xs tracking-widest text-[#e7bd64] uppercase">
-                      DIRECT B2B QUOTATION DESK
+                <div className="flex flex-col justify-between gap-6 rounded-3xl border border-[#e7bd64]/28 bg-[#151210] p-6 sm:p-8 lg:flex-row lg:items-center">
+                  <div className="space-y-2 lg:max-w-md">
+                    <div className="ambrel-eyebrow">
+                      <span className="ambrel-eyebrow-ring" aria-hidden="true" />
+                      <span className="font-mono text-[#e7bd64]">
+                        DIRECT B2B QUOTATION DESK
+                      </span>
                     </div>
                     <h2 className="font-display text-xl font-extrabold text-[#f5f4f7] sm:text-2xl">
                       {t('جاهز لتسعير احتياجات مصنعك؟', 'Ready to quote your factory order?')}
                     </h2>
-                    <p className="max-w-xl text-sm text-[#c8c0b4]">
+                    <p className="text-sm text-[#c8c0b4]">
                       {t(
                         'تواصل مباشرة مع فريق المبيعات عبر واتساب أو البريد الرسمي أو الهاتف للحصول على عرض سعر سريع.',
                         'Reach our sales desk directly on WhatsApp, email, or phone for a fast quotation.'
@@ -156,30 +160,31 @@ export default function App() {
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                  <div className="grid w-full grid-cols-1 gap-2.5 sm:grid-cols-3 lg:w-auto">
                     <a
                       href={buildWhatsAppUrl(t('السلام عليكم شركة الرديني، أرغب في طلب عرض سعر.', 'Hello El Redeny Company, I would like a quotation.'))}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-sm bg-[#168049] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#106338]"
+                      className="ambrel-wa-pill h-11 px-5 text-xs sm:text-sm"
                     >
-                      <MessageCircle className="h-4 w-4" />
-                      <span>{t('اطلب عرض سعر واتساب', 'WhatsApp Quote')}</span>
+                      <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
+                      <MessageCircle className="h-4 w-4 text-[#e7bd64]" />
+                      <span>{t('واتساب المبيعات', 'WhatsApp Quote')}</span>
                     </a>
                     <a
                       href={`mailto:${COMPANY_INFO.email}`}
-                      className="inline-flex items-center gap-2 rounded-sm border border-[#fff0d7]/[0.12] bg-[#0e0904] px-4 py-2.5 font-mono text-xs font-semibold text-[#e7bd64] transition-colors hover:border-[#e7bd64]/60"
+                      className="ambrel-btn-sec h-11 px-4 font-mono text-xs text-[#e7bd64]"
                       dir="ltr"
                     >
-                      <Mail className="h-4 w-4" />
-                      <span>{COMPANY_INFO.email}</span>
+                      <Mail className="h-4 w-4 shrink-0 text-[#e7bd64]" />
+                      <span className="truncate">{COMPANY_INFO.email}</span>
                     </a>
                     <a
                       href={`tel:${COMPANY_INFO.phones[0].international}`}
-                      className="inline-flex items-center gap-2 rounded-sm border border-[#fff0d7]/[0.12] bg-[#0e0904] px-4 py-2.5 font-mono text-xs font-semibold text-[#f5f4f7] transition-colors hover:border-[#e7bd64]/60"
+                      className="ambrel-btn-sec h-11 px-4 font-mono text-xs"
                       dir="ltr"
                     >
-                      <Phone className="h-4 w-4 text-[#e7bd64]" />
+                      <Phone className="h-4 w-4 shrink-0 text-[#e7bd64]" />
                       <span>{COMPANY_INFO.phones[0].display}</span>
                     </a>
                   </div>
@@ -199,6 +204,7 @@ export default function App() {
         {activePage === 'sectors' && (
           <>
             <DivisionsBento
+              asH1
               onSelectDivision={(div) => {
                 setActiveDivision(div);
                 document
@@ -223,16 +229,17 @@ export default function App() {
 
       <IndustrialFooter onNavigate={navigate} />
 
-      {/* Clean Floating WhatsApp Quick Button */}
+      {/* Compact Circular Floating WhatsApp Quick Button (no footer/card overlap) */}
       <a
         href={buildWhatsAppUrl(t('السلام عليكم شركة الرديني، أرغب في الاستفسار.', 'Hello El Redeny Company, I have an inquiry.'))}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t('واتساب المبيعات', 'WhatsApp Sales')}
-        className="fixed end-4 bottom-4 z-50 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#168049] text-white shadow-lg transition-colors hover:bg-[#106338] sm:h-auto sm:w-auto sm:gap-2 sm:px-4 sm:py-3"
+        title={t('واتساب المبيعات', 'WhatsApp Sales')}
+        className="ambrel-wa-fab fixed end-4 bottom-4 z-50 inline-flex h-12 w-12 items-center justify-center rounded-full transition-all"
       >
-        <MessageCircle className="h-5 w-5 shrink-0" />
-        <span className="hidden text-xs font-bold sm:inline">{t('واتساب المبيعات', 'WhatsApp')}</span>
+        <span className="absolute top-2 end-2 h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" aria-hidden="true" />
+        <MessageCircle className="h-5 w-5 shrink-0 text-[#e7bd64]" />
       </a>
     </div>
   );

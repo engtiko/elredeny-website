@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   ArrowLeft,
+  ArrowRight,
   Check,
   Download,
   GitCompareArrows,
@@ -21,33 +22,37 @@ interface CncShowroomPageProps {
 
 type CncFilter = 'all' | 'milling' | 'lathe' | 'workholding';
 
-const CNC_FILTERS: { id: CncFilter; label: string }[] = [
-  { id: 'all', label: 'جميع الماكينات والتجهيزات' },
-  { id: 'milling', label: 'فرايز CNC الرأسية' },
-  { id: 'lathe', label: 'مخارط CNC' },
-  { id: 'workholding', label: 'تجهيزات ومناجل CNC' },
+const CNC_FILTERS: { id: CncFilter; label: string; labelEn: string }[] = [
+  { id: 'all', label: 'جميع الماكينات والتجهيزات', labelEn: 'All Machines & Tooling' },
+  { id: 'milling', label: 'فرايز CNC الرأسية', labelEn: 'Vertical Milling (VMC)' },
+  { id: 'lathe', label: 'مخارط CNC', labelEn: 'CNC Lathes' },
+  { id: 'workholding', label: 'تجهيزات ومناجل CNC', labelEn: 'Workholding & Vises' },
 ];
 
-const COMPARISON_PRESETS: { id: string; label: string; machineIds: string[] }[] = [
+const COMPARISON_PRESETS: { id: string; label: string; labelEn: string; machineIds: string[] }[] = [
   {
     id: 'molds-vmc',
     label: 'فرايز الاسطمبات (YCM vs Taikan 1270 vs 1685)',
+    labelEn: 'Mold Mills (YCM vs Taikan 1270 vs 1685)',
     machineIds: ['ycm-cv102a', 'taikan-tv1270s', 'taikan-tv1685s'],
   },
   {
     id: 'lathes',
     label: 'مقارنة المخارط (Ecoca SL-8 vs Mimoto CNC)',
+    labelEn: 'Lathe Comparison (Ecoca SL-8 vs Mimoto CNC)',
     machineIds: ['ecoca-sl8', 'mimoto-cnc-lathe'],
   },
   {
     id: 'all-milling',
     label: 'جميع فرايز CNC (4 ماكينات)',
+    labelEn: 'All CNC Mills (4 Machines)',
     machineIds: ['ycm-cv102a', 'qiao-hong-cnc', 'taikan-tv1270s', 'taikan-tv1685s'],
   },
 ];
 
 export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
-  const { lang, t } = usePreferences();
+  const { isEn, lang, t } = usePreferences();
+  const ArrowIcon = isEn ? ArrowRight : ArrowLeft;
   const [filter, setFilter] = useState<CncFilter>('all');
   const [compareIds, setCompareIds] = useState<string[]>([
     'ycm-cv102a',
@@ -112,17 +117,20 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl space-y-3">
-              <div className="font-mono text-xs tracking-widest text-[#e7bd64] uppercase">
-                EL REDENY CNC SHOWROOM · TECHNICAL COMPARISON
+              <div className="ambrel-eyebrow">
+                <span className="ambrel-eyebrow-ring" aria-hidden="true" />
+                <span className="font-mono text-[#e7bd64]">
+                  EL REDENY CNC SHOWROOM · TECHNICAL COMPARISON
+                </span>
               </div>
               <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#f5f4f7] sm:text-4xl lg:text-5xl">
-                معرض ماكينات وتجهيزات CNC
+                {t('معرض ماكينات وتجهيزات CNC', 'CNC Machines & Tooling Showroom')}
               </h1>
               <p className="text-sm leading-relaxed text-[#c8c0b4] sm:text-base">
-                صور حقيقية من كتالوج شركة الرديني لماكينات التفريز الرأسية
-                والخراطة CNC (YCM · Taikan · Qiao Hong · Ecoca · Mimoto CNC).
-                حدد حتى 4 ماكينات للمقارنة الفنية المتقدمة وتحديد الأنسب لخط
-                إنتاجك.
+                {t(
+                  'صور حقيقية من كتالوج شركة الرديني لماكينات التفريز الرأسية والخراطة CNC (YCM · Taikan · Qiao Hong · Ecoca · Mimoto CNC). حدد حتى 4 ماكينات للمقارنة الفنية المتقدمة وتحديد الأنسب لخط إنتاجك.',
+                  'Real catalog photos of El Redeny CNC vertical milling centers and lathes (YCM · Taikan · Qiao Hong · Ecoca · Mimoto CNC). Select up to 4 machines for side-by-side technical comparison.'
+                )}
               </p>
             </div>
 
@@ -130,29 +138,31 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
               <button
                 type="button"
                 onClick={scrollToComparator}
-                className="inline-flex items-center gap-2 rounded-sm bg-[#e7bd64] px-5 py-3 text-sm font-bold text-[#0e0904] transition-colors hover:bg-[#e7bd64]"
+                className="ambrel-btn-pri"
               >
-                <GitCompareArrows className="h-4 w-4" />
-                <span>المقارنة الفنية المتقدمة ({compareIds.length})</span>
+                <span>{t(`المقارنة الفنية المتقدمة (${compareIds.length})`, `Technical Comparison (${compareIds.length})`)}</span>
+                <span className="ambrel-btn-orb" aria-hidden="true">
+                  <GitCompareArrows className="h-4 w-4" />
+                </span>
               </button>
 
               <button
                 type="button"
                 onClick={() => onNavigate('about')}
-                className="inline-flex items-center gap-2 rounded-sm border border-[#fff0d7]/[0.15] bg-[#151210] px-4 py-3 text-sm font-semibold text-[#f5f4f7] transition-colors hover:border-[#e7bd64]/60 hover:text-[#e7bd64]"
+                className="ambrel-btn-sec"
               >
-                <span>طلب عرض سعر</span>
-                <ArrowLeft className="h-4 w-4" />
+                <span>{t('طلب عرض سعر', 'Request Quote')}</span>
+                <ArrowIcon className="h-4 w-4" />
               </button>
 
               <a
                 href={COMPANY_INFO.catalogPdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-sm border border-[#fff0d7]/[0.12] bg-[#151210] px-4 py-3 text-sm font-semibold text-[#f5f4f7] transition-colors hover:border-[#e7bd64]/50 hover:text-[#e7bd64]"
+                className="ambrel-btn-sec"
               >
                 <Download className="h-4 w-4 text-[#e7bd64]" />
-                <span>الكتالوج PDF</span>
+                <span>{t('الكتالوج PDF', 'Catalog PDF')}</span>
               </a>
             </div>
           </div>
@@ -167,13 +177,13 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
                     key={tab.id}
                     type="button"
                     onClick={() => setFilter(tab.id)}
-                    className={`rounded-sm border px-4 py-2 text-xs font-semibold transition-colors ${
+                    className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
                       active
                         ? 'border-[#e7bd64] bg-[#e7bd64] text-[#0e0904]'
-                        : 'border-[#fff0d7]/[0.08] bg-[#151210] text-[#c8c0b4] hover:border-white/20 hover:text-[#f5f4f7]'
+                        : 'border-[#fff0d7]/[0.08] bg-[#151210] text-[#c8c0b4] hover:border-[#fff0d7]/25 hover:text-[#f5f4f7]'
                     }`}
                   >
-                    {tab.label}
+                    {isEn ? tab.labelEn : tab.label}
                   </button>
                 );
               })}
@@ -181,23 +191,23 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
 
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="font-medium text-[#c8c0b4]">
-                مقارنات جاهزة سريعة:
+                {t('مقارنات جاهزة سريعة:', 'Quick compare presets:')}
               </span>
               {COMPARISON_PRESETS.map((preset) => (
                 <button
                   key={preset.id}
                   type="button"
                   onClick={() => handleApplyPreset(preset.machineIds)}
-                  className="inline-flex items-center gap-1.5 rounded-sm border border-[#e7bd64]/30 bg-[#151210] px-3 py-1.5 text-xs font-medium text-[#e7bd64] transition-colors hover:border-[#e7bd64] hover:bg-[#e7bd64]/10"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#e7bd64]/30 bg-[#151210] px-3.5 py-1.5 text-xs font-medium text-[#e7bd64] transition-colors hover:border-[#e7bd64] hover:bg-[#e7bd64]/10"
                 >
                   <GitCompareArrows className="h-3.5 w-3.5" />
-                  <span>{preset.label}</span>
+                  <span>{isEn ? preset.labelEn : preset.label}</span>
                 </button>
               ))}
             </div>
 
             {compareLimitNotice && (
-              <div className="rounded-sm border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-200">
+              <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-200">
                 الحد الأقصى للمقارنة المتزامنة هو 4 ماكينات. أزل ماكينة من جدول
                 المقارنة لإضافة طراز آخر.
               </div>
@@ -217,7 +227,7 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
               return (
                 <article
                   key={machine.id}
-                  className={`group flex flex-col overflow-hidden rounded-sm border bg-[#151210] transition-colors ${
+                  className={`group flex flex-col overflow-hidden rounded-xl border bg-[#151210] transition-colors ${
                     isCompared
                       ? 'border-[#e7bd64]/70'
                       : 'border-[#fff0d7]/[0.08] hover:border-[#e7bd64]/50'
@@ -240,7 +250,7 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                     />
-                    <span className="absolute top-3 left-3 flex h-8 w-8 items-center justify-center rounded-sm border border-[#fff0d7]/[0.14] bg-[#0e0904]/80 text-[#e7bd64] opacity-85 transition-opacity group-hover:opacity-100">
+                    <span className="absolute top-3 left-3 flex h-8 w-8 items-center justify-center rounded-xl border border-[#fff0d7]/[0.14] bg-[#0e0904]/80 text-[#e7bd64] opacity-85 transition-opacity group-hover:opacity-100">
                       <Maximize2 className="h-3.5 w-3.5" />
                     </span>
                   </button>
@@ -285,7 +295,7 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
                           <button
                             type="button"
                             onClick={() => handleToggleCompare(machine.id)}
-                            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-sm border px-3 py-2 text-xs font-semibold transition-colors ${
+                            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
                               isCompared
                                 ? 'border-[#e7bd64] bg-[#e7bd64]/15 text-[#e7bd64]'
                                 : 'border-[#fff0d7]/[0.12] bg-[#120d08] text-[#C4C9D4] hover:border-[#e7bd64]/50 hover:text-[#e7bd64]'
@@ -308,7 +318,7 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
                             <button
                               type="button"
                               onClick={scrollToComparator}
-                              className="shrink-0 rounded-sm border border-[#e7bd64]/40 bg-[#120d08] px-3 py-2 text-xs font-semibold text-[#e7bd64] hover:border-[#e7bd64]"
+                              className="shrink-0 rounded-xl border border-[#e7bd64]/40 bg-[#120d08] px-3 py-2 text-xs font-semibold text-[#e7bd64] hover:border-[#e7bd64]"
                             >
                               عرض الجدول
                             </button>
@@ -328,7 +338,7 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
                           href={buildProductWhatsAppUrl(machine, lang)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-2 rounded-sm bg-[#168049] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#106338]"
+                          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1a1510] border border-[#e7bd64]/45 text-[#f7e6c4] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:border-[#e7bd64] hover:bg-[#2a2117]"
                         >
                           <MessageCircle className="h-4 w-4" />
                           <span>{t('اطلب السعر واتساب', 'Ask price')}</span>
@@ -358,7 +368,7 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
       {/* Direct Engineering Consultation Banner */}
       <section className="py-12">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 rounded-sm border border-[#e7bd64]/30 bg-[#151210] p-6 sm:p-8 lg:flex-row lg:items-center">
+          <div className="flex flex-col justify-between gap-6 rounded-xl border border-[#e7bd64]/30 bg-[#151210] p-6 sm:p-8 lg:flex-row lg:items-center">
             <div className="space-y-2">
               <div className="font-mono text-xs tracking-wider text-[#e7bd64] uppercase">
                 TECHNICAL MACHINE CONSULTATION
@@ -375,7 +385,7 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href={`tel:${COMPANY_INFO.phones[1].international}`}
-                className="inline-flex items-center gap-2 rounded-sm border border-[#fff0d7]/[0.12] bg-[#0e0904] px-4 py-2.5 font-mono text-xs font-semibold text-[#f5f4f7] transition-colors hover:border-[#e7bd64]/50 hover:text-[#e7bd64]"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#fff0d7]/[0.12] bg-[#0e0904] px-4 py-2.5 font-mono text-xs font-semibold text-[#f5f4f7] transition-colors hover:border-[#e7bd64]/50 hover:text-[#e7bd64]"
                 dir="ltr"
               >
                 <Phone className="h-3.5 w-3.5 text-[#e7bd64]" />
@@ -383,7 +393,7 @@ export function CncShowroomPage({ onNavigate }: CncShowroomPageProps) {
               </a>
               <a
                 href={`mailto:${COMPANY_INFO.email}?subject=استفسار عن ماكينات CNC - شركة الرديني`}
-                className="inline-flex items-center gap-2 rounded-sm border border-[#fff0d7]/[0.12] bg-[#0e0904] px-4 py-2.5 font-mono text-xs font-semibold text-[#e7bd64] transition-colors hover:border-[#e7bd64]/50"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#fff0d7]/[0.12] bg-[#0e0904] px-4 py-2.5 font-mono text-xs font-semibold text-[#e7bd64] transition-colors hover:border-[#e7bd64]/50"
                 dir="ltr"
               >
                 <Mail className="h-3.5 w-3.5 text-[#e7bd64]" />

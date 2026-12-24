@@ -519,13 +519,13 @@ export function GoldenStrandsBg({ className = '' }: GoldenStrandsBgProps) {
       gl.uniform1f(pS.u.uDpr, DPR);
       gl.uniform4f(pS.u.uCut, isEnRef.current ? 0.46 : 0.54, isEnRef.current ? 1 : 0, 0.35, 0.45);
       gl.uniform1f(pS.u.uFill, fill);
-      gl.uniform1f(pS.u.uAlpha, lightMode ? 0.38 : 0.92);
-      gl.uniform1f(pS.u.uWidth, 2.0);
+      gl.uniform1f(pS.u.uAlpha, lightMode ? 0.62 : 0.92);
+      gl.uniform1f(pS.u.uWidth, lightMode ? 2.2 : 2.0);
       gl.uniform1f(pS.u.uFocus, CAMZ - sSm * 1.4);
       gl.uniform1f(pS.u.uDof, 2.0);
-      gl.uniform3fv(pS.u.uHi, C_HI);
-      gl.uniform3fv(pS.u.uMid, C_MID);
-      gl.uniform3fv(pS.u.uDeep, C_DEEP);
+      gl.uniform3fv(pS.u.uHi, lightMode ? lin(HEX('#b8872c')) : C_HI);
+      gl.uniform3fv(pS.u.uMid, lightMode ? lin(HEX('#9a6919')) : C_MID);
+      gl.uniform3fv(pS.u.uDeep, lightMode ? lin(HEX('#6e4810')) : C_DEEP);
       gl.bindVertexArray(fan.vao);
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, (SEG + 1) * 2, fan.n);
 

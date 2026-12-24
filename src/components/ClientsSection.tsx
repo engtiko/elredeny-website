@@ -22,7 +22,7 @@ function ClientTrack({ suffix, isEn }: { suffix: string; isEn: boolean }) {
       {INDUSTRIAL_CLIENTS.map((client) => (
         <div
           key={`${client.en}-${suffix}`}
-          className="group flex min-w-[205px] flex-col items-center justify-center rounded-sm border border-[#fff0d7]/[0.08] bg-[#151210] px-6 py-4 text-center transition-colors hover:border-[#e7bd64]/45 sm:min-w-[235px]"
+          className="group flex min-w-[205px] flex-col items-center justify-center rounded-2xl border border-[#fff0d7]/[0.08] bg-[#151210] px-6 py-4 text-center transition-colors hover:border-[#e7bd64]/45 sm:min-w-[235px]"
         >
           <span className="font-display text-sm font-bold whitespace-nowrap text-[#f5f4f7] transition-colors group-hover:text-[#e7bd64] sm:text-base">
             {isEn ? client.en : client.ar}

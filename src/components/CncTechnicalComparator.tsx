@@ -287,7 +287,7 @@ export function CncTechnicalComparator({
                       e.target.value = '';
                     }
                   }}
-                  className="rounded-sm border border-[#e7bd64]/45 bg-[#151210] py-2 pr-3 pl-8 text-xs font-semibold text-[#e7bd64] focus:border-[#e7bd64] focus:outline-none"
+                  className="rounded-xl border border-[#e7bd64]/45 bg-[#151210] py-2 pr-3 pl-8 text-xs font-semibold text-[#e7bd64] focus:border-[#e7bd64] focus:outline-none"
                 >
                   <option value="" disabled>
                     + إضافة ماكينة للمقارنة
@@ -305,7 +305,7 @@ export function CncTechnicalComparator({
               type="button"
               onClick={() => setDifferencesOnly((prev) => !prev)}
               disabled={selectedMachines.length < 2}
-              className={`inline-flex items-center gap-2 rounded-sm border px-3.5 py-2 text-xs font-semibold transition-colors disabled:opacity-40 ${
+              className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors disabled:opacity-40 ${
                 differencesOnly
                   ? 'border-[#e7bd64] bg-[#e7bd64]/15 text-[#e7bd64]'
                   : 'border-[#fff0d7]/[0.12] bg-[#151210] text-[#c8c0b4] hover:text-[#f5f4f7]'
@@ -318,7 +318,7 @@ export function CncTechnicalComparator({
             <button
               type="button"
               onClick={onClearAll}
-              className="rounded-sm border border-[#fff0d7]/[0.1] bg-[#151210] px-3.5 py-2 text-xs font-medium text-[#c8c0b4] transition-colors hover:border-rose-500/40 hover:text-rose-300"
+              className="rounded-xl border border-[#fff0d7]/[0.1] bg-[#151210] px-3.5 py-2 text-xs font-medium text-[#c8c0b4] transition-colors hover:border-rose-500/40 hover:text-rose-300"
             >
               مسح المقارنة
             </button>
@@ -327,7 +327,7 @@ export function CncTechnicalComparator({
 
         {/* Smart Buyer Goal Recommendation Strip */}
         {selectedMachines.length >= 2 && (
-          <div className="mt-6 rounded-sm border border-[#e7bd64]/25 bg-[#151210] p-5">
+          <div className="mt-6 rounded-xl border border-[#e7bd64]/25 bg-[#151210] p-5">
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
               <div className="space-y-2.5">
                 <div className="text-xs font-semibold text-[#e7bd64]">
@@ -341,7 +341,7 @@ export function CncTechnicalComparator({
                         key={goal.id}
                         type="button"
                         onClick={() => setActiveGoal(goal.id)}
-                        className={`rounded-sm border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                        className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
                           isActive
                             ? 'border-[#e7bd64] bg-[#e7bd64] text-[#0e0904]'
                             : 'border-[#fff0d7]/[0.1] bg-[#120d08] text-[#c8c0b4] hover:border-white/25 hover:text-[#f5f4f7]'
@@ -355,7 +355,7 @@ export function CncTechnicalComparator({
               </div>
 
               {recommendedMachine && (
-                <div className="flex items-start gap-3 rounded-sm border border-[#e7bd64]/35 bg-[#120d08] p-3.5 lg:max-w-md">
+                <div className="flex items-start gap-3 rounded-xl border border-[#e7bd64]/35 bg-[#120d08] p-3.5 lg:max-w-md">
                   <Award className="mt-0.5 h-5 w-5 shrink-0 text-[#e7bd64]" />
                   <div className="space-y-1 text-xs">
                     <div className="font-semibold text-[#e7bd64]">
@@ -374,14 +374,14 @@ export function CncTechnicalComparator({
         )}
 
         {selectedMachines.length === 1 && (
-          <div className="mt-6 rounded-sm border border-[#fff0d7]/[0.1] bg-[#151210] p-5 text-sm text-[#c8c0b4]">
+          <div className="mt-6 rounded-xl border border-[#fff0d7]/[0.1] bg-[#151210] p-5 text-sm text-[#c8c0b4]">
             اختر ماكينة ثانية على الأقل من القائمة أعلاه أو من بطاقات المعرض
             لبدء المقارنة الفنية المباشرة وإظهار الترشيح الهندسي.
           </div>
         )}
 
         {/* Comparison Matrix Table */}
-        <div className="mt-6 overflow-x-auto rounded-sm border border-[#fff0d7]/[0.1] bg-[#151210]">
+        <div className="mt-6 overflow-x-auto rounded-xl border border-[#fff0d7]/[0.1] bg-[#151210]">
           <table className="w-full min-w-[720px] border-collapse text-right">
             <thead>
               <tr className="border-b border-[#fff0d7]/[0.1] bg-[#120d08]">
@@ -414,7 +414,7 @@ export function CncTechnicalComparator({
                           type="button"
                           onClick={() => onRemoveMachine(machine.id)}
                           aria-label={`إزالة ${machine.name} من المقارنة`}
-                          className="flex h-6 w-6 items-center justify-center rounded-sm border border-[#fff0d7]/[0.1] text-[#6B7280] transition-colors hover:border-rose-500/40 hover:text-rose-300"
+                          className="flex h-6 w-6 items-center justify-center rounded-xl border border-[#fff0d7]/[0.1] text-[#6B7280] transition-colors hover:border-rose-500/40 hover:text-rose-300"
                         >
                           <X className="h-3.5 w-3.5" />
                         </button>
@@ -427,7 +427,7 @@ export function CncTechnicalComparator({
                         </div>
                       )}
 
-                      <div className="mt-3 flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-sm border border-[#fff0d7]/[0.08] bg-[#0e0904] p-1.5">
+                      <div className="mt-3 flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-xl border border-[#fff0d7]/[0.08] bg-[#0e0904] p-1.5">
                         <img
                           src={machine.image}
                           alt={machine.name}
@@ -445,7 +445,7 @@ export function CncTechnicalComparator({
                           href={buildProductWhatsAppUrl(machine, lang)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-sm bg-[#168049] px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-[#106338]"
+                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#1a1510] border border-[#e7bd64]/45 text-[#f7e6c4] px-3 py-2 text-xs font-bold text-white transition-colors hover:border-[#e7bd64] hover:bg-[#2a2117]"
                         >
                           <MessageCircle className="h-3.5 w-3.5" />
                           <span>{t('اطلب السعر واتساب', 'Ask price')}</span>
@@ -574,7 +574,7 @@ export function CncTechnicalComparator({
         </div>
 
         {/* Footer CTA Bar inside Comparator */}
-        <div className="mt-5 flex flex-col justify-between gap-4 rounded-sm border border-[#fff0d7]/[0.08] bg-[#151210] p-4 sm:flex-row sm:items-center">
+        <div className="mt-5 flex flex-col justify-between gap-4 rounded-xl border border-[#fff0d7]/[0.08] bg-[#151210] p-4 sm:flex-row sm:items-center">
           <p className="text-xs leading-relaxed text-[#c8c0b4]">
             ملاحظة فنية: تُؤكّد التفاصيل الدقيقة لنوع الكنترول وسرعة السبندل
             والإضافات الملحقة في العرض الفني والمالي الرسمي حسب المتاح بالمخزن.
@@ -583,7 +583,7 @@ export function CncTechnicalComparator({
           <button
             type="button"
             onClick={handleRequestComparativeQuote}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-sm bg-[#168049] px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#106338]"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#1a1510] border border-[#e7bd64]/45 text-[#f7e6c4] px-5 py-2.5 text-xs font-bold text-white transition-colors hover:border-[#e7bd64] hover:bg-[#2a2117]"
           >
             <MessageCircle className="h-4 w-4" />
             <span>

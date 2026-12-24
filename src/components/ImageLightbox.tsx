@@ -28,7 +28,7 @@ export function ImageLightbox({ src, title, onClose }: ImageLightboxProps) {
       onClick={onClose}
     >
       <div
-        className="relative max-h-[92vh] w-full max-w-4xl overflow-hidden rounded-sm border border-[#e7bd64]/40 bg-[#120d08] shadow-2xl"
+        className="relative max-h-[92vh] w-full max-w-4xl overflow-hidden rounded-xl border border-[#e7bd64]/40 bg-[#120d08] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-4 border-b border-[#fff0d7]/[0.08] px-5 py-3.5">
@@ -39,7 +39,7 @@ export function ImageLightbox({ src, title, onClose }: ImageLightboxProps) {
             type="button"
             onClick={onClose}
             aria-label="إغلاق العرض المكبر"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-[#fff0d7]/[0.12] text-[#c8c0b4] transition-colors hover:border-[#e7bd64] hover:text-[#f5f4f7]"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#fff0d7]/[0.12] text-[#c8c0b4] transition-colors hover:border-[#e7bd64] hover:text-[#f5f4f7]"
           >
             <X className="h-4 w-4" />
           </button>

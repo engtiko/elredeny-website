@@ -1,6 +1,7 @@
 import { FormEvent, useState } from 'react';
 import {
   ArrowLeft,
+  ArrowRight,
   CheckCircle2,
   Download,
   Globe,
@@ -27,6 +28,7 @@ interface AboutPageProps {
 
 export function AboutPage({ onNavigate: _onNavigate }: AboutPageProps) {
   const { isEn, t } = usePreferences();
+  const ArrowIcon = isEn ? ArrowRight : ArrowLeft;
   const [lightboxImage, setLightboxImage] = useState<{
     src: string;
     title: string;
@@ -58,49 +60,54 @@ export function AboutPage({ onNavigate: _onNavigate }: AboutPageProps) {
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="space-y-5 lg:col-span-7">
-              <div className="font-mono text-xs tracking-widest text-[#e7bd64] uppercase">
-                ABOUT EL REDENY COMPANY · WWW.ELREDENY.COM
+              <div className="ambrel-eyebrow">
+                <span className="ambrel-eyebrow-ring" aria-hidden="true" />
+                <span className="font-mono text-[#e7bd64]">
+                  ABOUT EL REDENY COMPANY · WWW.ELREDENY.COM
+                </span>
               </div>
               <h1 className="font-display text-3xl font-extrabold leading-tight text-[#f5f4f7] sm:text-4xl lg:text-5xl">
-                شركة الرديني — شريكك الصناعي المتكامل في ماكينات CNC والتصنيع
-                الدقيق
+                {t(
+                  'شركة الرديني — شريكك الصناعي المتكامل في ماكينات CNC والتصنيع الدقيق',
+                  'El Redeny Company — Your Complete Industrial Partner in CNC & Precision Machining'
+                )}
               </h1>
               <p className="max-w-2xl text-base leading-relaxed text-[#c8c0b4]">
-                تقدم شركة الرديني (EL REDENY COMPANY) منظومة توريد وهندسة
-                متكاملة تخدم مصانع الاسطمبات والورش الصناعية وخطوط الإنتاج، بدءاً
-                من ماكينات التفريز والخراطة CNC، مروراً بمستلزمات الاسطمبات
-                وعدد القطع والكربيد وخامات التلميع وسلك EDM وأدوات القياس
-                الدقيقة، وصولاً إلى قسم التصنيع الدقيق لتنفيذ قطع الغيار حسب
-                المواصفة.
+                {t(
+                  'تقدم شركة الرديني (EL REDENY COMPANY) منظومة توريد وهندسة متكاملة تخدم مصانع الاسطمبات والورش الصناعية وخطوط الإنتاج، بدءاً من ماكينات التفريز والخراطة CNC، مروراً بمستلزمات الاسطمبات وعدد القطع والكربيد وخامات التلميع وسلك EDM وأدوات القياس الدقيقة، وصولاً إلى قسم التصنيع الدقيق لتنفيذ قطع الغيار حسب المواصفة.',
+                  'El Redeny Company supplies an integrated engineering ecosystem for mold factories, workshops, and production lines — spanning CNC milling and turning machines, mold supplies, carbide tooling, polishing systems, EDM wire, metrology instruments, and custom CNC spare parts manufacturing.'
+                )}
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <button
                   type="button"
                   onClick={scrollToForm}
-                  className="inline-flex items-center gap-2 rounded-sm bg-[#e7bd64] px-6 py-3 text-sm font-bold text-[#0e0904] transition-colors hover:bg-[#e7bd64]"
+                  className="ambrel-btn-pri"
                 >
                   <span>{t('تواصل واطلب عرض سعر', 'Contact & Request Quote')}</span>
-                  <ArrowLeft className="h-4 w-4" />
+                  <span className="ambrel-btn-orb" aria-hidden="true">
+                    <ArrowIcon className="h-4 w-4" />
+                  </span>
                 </button>
                 <a
                   href={COMPANY_INFO.catalogPdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-sm border border-[#fff0d7]/[0.14] bg-[#151210] px-5 py-3 text-sm font-semibold text-[#f5f4f7] transition-colors hover:border-[#e7bd64]/60 hover:text-[#e7bd64]"
+                  className="ambrel-btn-sec"
                 >
                   <Download className="h-4 w-4 text-[#e7bd64]" />
-                  <span>استعراض الكتالوج الرسمي PDF</span>
+                  <span>{t('استعراض الكتالوج الرسمي PDF', 'Official Catalog PDF')}</span>
                 </a>
               </div>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-sm border border-[#fff0d7]/[0.1] bg-[#151210]">
+              <div className="overflow-hidden rounded-2xl border border-[#fff0d7]/[0.1] bg-[#151210]">
                 <div className="flex aspect-[16/10] w-full items-center justify-center overflow-hidden bg-[#120d08] p-2">
                   <img
                     src={CATALOG_IMAGES.ycmCv102a}
-                    alt="شركة الرديني لتوريد ماكينات CNC وقسم التصنيع الدقيق"
+                    alt={t('شركة الرديني لتوريد ماكينات CNC وقسم التصنيع الدقيق', 'El Redeny CNC machines & precision manufacturing')}
                     referrerPolicy="no-referrer"
                     className="h-full w-full object-contain"
                   />
@@ -111,7 +118,7 @@ export function AboutPage({ onNavigate: _onNavigate }: AboutPageProps) {
                       08
                     </div>
                     <div className="mt-1 text-[11px] text-[#c8c0b4]">
-                      قطاعات توريد وتصنيع
+                      {t('قطاعات توريد وتصنيع', 'Industrial Sectors')}
                     </div>
                   </div>
                   <div>
@@ -119,7 +126,7 @@ export function AboutPage({ onNavigate: _onNavigate }: AboutPageProps) {
                       +12
                     </div>
                     <div className="mt-1 text-[11px] text-[#c8c0b4]">
-                      ماركة عالمية معتمدة
+                      {t('ماركة عالمية معتمدة', 'Global Brands')}
                     </div>
                   </div>
                   <div>
@@ -127,7 +134,7 @@ export function AboutPage({ onNavigate: _onNavigate }: AboutPageProps) {
                       0.0004&quot;
                     </div>
                     <div className="mt-1 text-[11px] text-[#c8c0b4]">
-                      دقة تصنيع الأقطار
+                      {t('دقة تصنيع الأقطار', 'Machining Precision')}
                     </div>
                   </div>
                 </div>
@@ -198,7 +205,7 @@ export function AboutPage({ onNavigate: _onNavigate }: AboutPageProps) {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-sm border border-[#fff0d7]/[0.08] bg-[#151210] p-6">
+              <div className="rounded-xl border border-[#fff0d7]/[0.08] bg-[#151210] p-6">
                 <div className="mb-4 flex items-center justify-between border-b border-[#fff0d7]/[0.08] pb-3">
                   <h3 className="font-display text-base font-bold text-[#f5f4f7]">
                     الخامات التي يتم تشغيلها في قسم التصنيع
@@ -212,7 +219,7 @@ export function AboutPage({ onNavigate: _onNavigate }: AboutPageProps) {
                   {MANUFACTURING_MATERIALS.map((mat) => (
                     <div
                       key={mat.name}
-                      className="flex items-center justify-between rounded-sm border border-[#fff0d7]/[0.06] bg-[#120d08] px-4 py-3"
+                      className="flex items-center justify-between rounded-xl border border-[#fff0d7]/[0.06] bg-[#120d08] px-4 py-3"
                     >
                       <span className="text-sm font-medium text-[#f5f4f7]">
                         {mat.arabic}
@@ -234,7 +241,7 @@ export function AboutPage({ onNavigate: _onNavigate }: AboutPageProps) {
                   <button
                     type="button"
                     onClick={scrollToForm}
-                    className="shrink-0 rounded-sm bg-[#e7bd64] px-4 py-2 text-xs font-bold text-[#0e0904] transition-colors hover:bg-[#e7bd64]"
+                    className="shrink-0 rounded-xl bg-[#e7bd64] px-4 py-2 text-xs font-bold text-[#0e0904] transition-colors hover:bg-[#e7bd64]"
                   >
                     {t('أرسل طلب التصنيع', 'Send Machining Inquiry')}
                   </button>
@@ -260,7 +267,7 @@ export function AboutPage({ onNavigate: _onNavigate }: AboutPageProps) {
                   key={item.src}
                   type="button"
                   onClick={() => setLightboxImage(item)}
-                  className="group overflow-hidden rounded-sm border border-[#fff0d7]/[0.08] bg-[#151210] text-right transition-colors hover:border-[#e7bd64]/50"
+                  className="group overflow-hidden rounded-xl border border-[#fff0d7]/[0.08] bg-[#151210] text-right transition-colors hover:border-[#e7bd64]/50"
                 >
                   <div className="relative flex aspect-[4/3] items-center justify-center bg-[#120d08] p-2">
                     <img
@@ -269,7 +276,7 @@ export function AboutPage({ onNavigate: _onNavigate }: AboutPageProps) {
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                     />
-                    <span className="absolute top-3 left-3 flex h-7 w-7 items-center justify-center rounded-sm border border-[#fff0d7]/[0.14] bg-[#0e0904]/80 text-[#e7bd64]">
+                    <span className="absolute top-3 left-3 flex h-7 w-7 items-center justify-center rounded-xl border border-[#fff0d7]/[0.14] bg-[#0e0904]/80 text-[#e7bd64]">
                       <Maximize2 className="h-3.5 w-3.5" />
                     </span>
                   </div>
@@ -302,7 +309,7 @@ export function AboutPage({ onNavigate: _onNavigate }: AboutPageProps) {
                 {GLOBAL_BRANDS.map((brand) => (
                   <div
                     key={brand.name}
-                    className="rounded-sm border border-[#fff0d7]/[0.08] bg-[#151210] p-4"
+                    className="rounded-xl border border-[#fff0d7]/[0.08] bg-[#151210] p-4"
                   >
                     <div className="font-mono text-sm font-bold tracking-wider text-[#e7bd64]">
                       {brand.name}
@@ -317,7 +324,7 @@ export function AboutPage({ onNavigate: _onNavigate }: AboutPageProps) {
 
             {/* Official Contact Directory */}
             <div className="lg:col-span-5">
-              <div className="h-full rounded-sm border border-[#e7bd64]/30 bg-[#151210] p-6">
+              <div className="h-full rounded-xl border border-[#e7bd64]/30 bg-[#151210] p-6">
                 <div className="font-mono text-xs tracking-widest text-[#e7bd64] uppercase">
                   CONTACT EL REDENY COMPANY
                 </div>
@@ -335,7 +342,7 @@ export function AboutPage({ onNavigate: _onNavigate }: AboutPageProps) {
                       <a
                         key={phone.display}
                         href={`tel:${phone.international}`}
-                        className="flex items-center justify-between rounded-sm border border-[#fff0d7]/[0.08] bg-[#120d08] px-4 py-3 transition-colors hover:border-[#e7bd64]/50"
+                        className="flex items-center justify-between rounded-xl border border-[#fff0d7]/[0.08] bg-[#120d08] px-4 py-3 transition-colors hover:border-[#e7bd64]/50"
                       >
                         <span className="text-xs text-[#c8c0b4]">
                           {phone.label}
@@ -353,7 +360,7 @@ export function AboutPage({ onNavigate: _onNavigate }: AboutPageProps) {
 
                   <a
                     href={`mailto:${COMPANY_INFO.email}`}
-                    className="flex items-center justify-between rounded-sm border border-[#e7bd64]/30 bg-[#120d08] px-4 py-3 transition-colors hover:border-[#e7bd64]"
+                    className="flex items-center justify-between rounded-xl border border-[#e7bd64]/30 bg-[#120d08] px-4 py-3 transition-colors hover:border-[#e7bd64]"
                   >
                     <span className="text-xs text-[#c8c0b4]">
                       البريد الإلكتروني الرسمي
@@ -371,7 +378,7 @@ export function AboutPage({ onNavigate: _onNavigate }: AboutPageProps) {
                     href={COMPANY_INFO.websiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-sm border border-[#fff0d7]/[0.08] bg-[#120d08] px-4 py-3 transition-colors hover:border-[#e7bd64]/50"
+                    className="flex items-center justify-between rounded-xl border border-[#fff0d7]/[0.08] bg-[#120d08] px-4 py-3 transition-colors hover:border-[#e7bd64]/50"
                   >
                     <span className="text-xs text-[#c8c0b4]">
                       الموقع الإلكتروني
@@ -399,7 +406,7 @@ export function AboutPage({ onNavigate: _onNavigate }: AboutPageProps) {
         className="scroll-mt-20 border-t border-[#fff0d7]/[0.08] bg-[#120d08] py-12 lg:py-16"
       >
         <div className="mx-auto max-w-[920px] px-4 sm:px-6 lg:px-8">
-          <div className="rounded-sm border border-[#fff0d7]/[0.1] bg-[#151210] p-6 sm:p-8">
+          <div className="rounded-xl border border-[#fff0d7]/[0.1] bg-[#151210] p-6 sm:p-8">
             <div className="mb-6 space-y-1.5">
               <div className="font-mono text-xs tracking-widest text-[#e7bd64] uppercase">
                 DIRECT WHATSAPP INQUIRY
@@ -422,14 +429,14 @@ export function AboutPage({ onNavigate: _onNavigate }: AboutPageProps) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={t('الاسم *', 'Your name *')}
-                  className="w-full rounded-sm border border-[#fff0d7]/[0.12] bg-[#120d08] px-4 py-2.5 text-sm text-[#f5f4f7] placeholder-[#6B7280] focus:border-[#e7bd64] focus:outline-none"
+                  className="w-full rounded-xl border border-[#fff0d7]/[0.12] bg-[#120d08] px-4 py-2.5 text-sm text-[#f5f4f7] placeholder-[#6B7280] focus:border-[#e7bd64] focus:outline-none"
                 />
                 <input
                   type="text"
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
                   placeholder={t('اسم المصنع / الشركة (اختياري)', 'Company / Factory (optional)')}
-                  className="w-full rounded-sm border border-[#fff0d7]/[0.12] bg-[#120d08] px-4 py-2.5 text-sm text-[#f5f4f7] placeholder-[#6B7280] focus:border-[#e7bd64] focus:outline-none"
+                  className="w-full rounded-xl border border-[#fff0d7]/[0.12] bg-[#120d08] px-4 py-2.5 text-sm text-[#f5f4f7] placeholder-[#6B7280] focus:border-[#e7bd64] focus:outline-none"
                 />
               </div>
               <input
@@ -439,7 +446,7 @@ export function AboutPage({ onNavigate: _onNavigate }: AboutPageProps) {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder={t('رقم الهاتف * (010XXXXXXXX)', 'Phone number * (010XXXXXXXX)')}
-                className="w-full rounded-sm border border-[#fff0d7]/[0.12] bg-[#120d08] px-4 py-2.5 text-sm text-[#f5f4f7] placeholder-[#6B7280] focus:border-[#e7bd64] focus:outline-none"
+                className="w-full rounded-xl border border-[#fff0d7]/[0.12] bg-[#120d08] px-4 py-2.5 text-sm text-[#f5f4f7] placeholder-[#6B7280] focus:border-[#e7bd64] focus:outline-none"
               />
               <textarea
                 rows={4}
@@ -447,11 +454,11 @@ export function AboutPage({ onNavigate: _onNavigate }: AboutPageProps) {
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
                 placeholder={t('اكتب الأصناف المطلوبة أو الكود أو تفاصيل قطعة التصنيع...', 'List required items, SKUs, or custom machining specs...')}
-                className="w-full rounded-sm border border-[#fff0d7]/[0.12] bg-[#120d08] px-4 py-2.5 text-sm text-[#f5f4f7] placeholder-[#6B7280] focus:border-[#e7bd64] focus:outline-none"
+                className="w-full rounded-xl border border-[#fff0d7]/[0.12] bg-[#120d08] px-4 py-2.5 text-sm text-[#f5f4f7] placeholder-[#6B7280] focus:border-[#e7bd64] focus:outline-none"
               />
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-[#168049] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#106338] sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1a1510] border border-[#e7bd64]/45 text-[#f7e6c4] px-6 py-3 text-sm font-bold text-white transition-colors hover:border-[#e7bd64] hover:bg-[#2a2117] sm:w-auto"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>{t('إرسال الطلب عبر واتساب', 'Send via WhatsApp')}</span>

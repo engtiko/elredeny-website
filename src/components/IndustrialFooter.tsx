@@ -11,7 +11,7 @@ export function IndustrialFooter({ onNavigate }: IndustrialFooterProps) {
   const { logoSrc, t } = usePreferences();
 
   return (
-    <footer className="border-t border-[#fff0d7]/[0.08] bg-[#0a0703] py-12 pb-20 text-sm text-[#c8c0b4] sm:py-14 sm:pb-14">
+    <footer className="border-t border-[#fff0d7]/[0.08] bg-[#0a0703] py-12 pb-24 text-sm text-[#c8c0b4] sm:py-14 sm:pb-16">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-10">
           {/* Brand & Summary */}
@@ -44,18 +44,19 @@ export function IndustrialFooter({ onNavigate }: IndustrialFooterProps) {
                 href={COMPANY_INFO.catalogPdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-sm border border-[#e7bd64]/40 bg-[#151210] px-4 py-2 text-xs font-semibold text-[#e7bd64] transition-colors hover:border-[#e7bd64]"
+                className="ambrel-btn-sec h-10 px-4 text-xs"
               >
-                <Download className="h-3.5 w-3.5" />
+                <Download className="h-3.5 w-3.5 text-[#e7bd64]" />
                 <span>{t('الكتالوج الرسمي PDF', 'Official Catalog PDF')}</span>
               </a>
               <a
                 href={buildWhatsAppUrl(t('السلام عليكم شركة الرديني، أرغب في التواصل مع فريق المبيعات.', 'Hello El Redeny Company, I would like to contact sales.'))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-sm bg-[#168049] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#106338]"
+                className="ambrel-wa-pill h-10 px-4 text-xs"
               >
-                <MessageCircle className="h-3.5 w-3.5" />
+                <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
+                <MessageCircle className="h-3.5 w-3.5 text-[#e7bd64]" />
                 <span>{t('واتساب', 'WhatsApp')}</span>
               </a>
             </div>
@@ -96,13 +97,18 @@ export function IndustrialFooter({ onNavigate }: IndustrialFooterProps) {
               {t('بيانات التواصل الرسمية', 'Official Contact')}
             </h4>
             <div className="space-y-2">
-              {COMPANY_INFO.phones.map((phone) => (
+              {COMPANY_INFO.phones.map((phone, idx) => (
                 <a
                   key={phone.display}
                   href={`tel:${phone.international}`}
-                  className="flex items-center justify-between gap-3 rounded-sm border border-[#fff0d7]/[0.06] bg-[#151210] px-3.5 py-2 transition-colors hover:border-[#e7bd64]/40"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-[#fff0d7]/[0.08] bg-[#151210] px-3.5 py-2.5 transition-colors hover:border-[#e7bd64]/40"
                 >
-                  <span className="text-xs text-[#c8c0b4]">{phone.label}</span>
+                  <span className="text-xs text-[#c8c0b4]">
+                    {t(
+                      phone.label,
+                      idx === 0 ? 'Sales Line' : idx === 1 ? 'CNC & Orders' : 'Direct Line'
+                    )}
+                  </span>
                   <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#f5f4f7] tabular-nums" dir="ltr">
                     <Phone className="h-3.5 w-3.5 text-[#e7bd64]" />
                     {phone.display}
@@ -112,7 +118,7 @@ export function IndustrialFooter({ onNavigate }: IndustrialFooterProps) {
 
               <a
                 href={`mailto:${COMPANY_INFO.email}`}
-                className="flex items-center justify-between gap-3 rounded-sm border border-[#fff0d7]/[0.06] bg-[#151210] px-3.5 py-2 transition-colors hover:border-[#e7bd64]/40"
+                className="flex items-center justify-between gap-3 rounded-xl border border-[#fff0d7]/[0.08] bg-[#151210] px-3.5 py-2.5 transition-colors hover:border-[#e7bd64]/40"
               >
                 <span className="text-xs text-[#c8c0b4]">{t('البريد الإلكتروني', 'Email')}</span>
                 <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#e7bd64]" dir="ltr">
@@ -125,7 +131,7 @@ export function IndustrialFooter({ onNavigate }: IndustrialFooterProps) {
                 href={COMPANY_INFO.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between gap-3 rounded-sm border border-[#fff0d7]/[0.06] bg-[#151210] px-3.5 py-2 transition-colors hover:border-[#e7bd64]/40"
+                className="flex items-center justify-between gap-3 rounded-xl border border-[#fff0d7]/[0.08] bg-[#151210] px-3.5 py-2.5 transition-colors hover:border-[#e7bd64]/40"
               >
                 <span className="text-xs text-[#c8c0b4]">{t('صفحة فيسبوك', 'Facebook')}</span>
                 <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#f5f4f7]" dir="ltr">
